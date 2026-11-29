@@ -1,6 +1,7 @@
 ﻿using MagicPoker.Models;
 using MagicPoker.Models.card;
 using MagicPoker.Interface;
+using MagicPoker.Models.bot;
 namespace MagicPoker;
 
 public class ConsoleDisplay : IGameDisplay
@@ -113,5 +114,12 @@ public class ConsoleDisplay : IGameDisplay
             Console.WriteLine($"\n-{winner.Name}");
         }
     }
-    
+    public void InitGameStart(Bot bot)
+    {
+        Console.WriteLine($"\nLe bot {bot.Name} a rejoint la partie");
+    }
+    public void GameStart()
+    {
+        Console.WriteLine("\nCommencement de la partie.");
+    }
 }

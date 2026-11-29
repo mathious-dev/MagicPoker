@@ -9,6 +9,7 @@ public class GameEngine
     //Variables de stockage du contrat (interface)
     private readonly IGameDisplay _display;
     private  IHandEvaluator _handEvaluator;
+    public int MainPot=0;
     //On stocke ensuite dans les variable du constructeur pour des raisons de sécurité et surtout éviter des bugs
     public GameEngine(IGameDisplay display,IHandEvaluator handEvaluator)
     {
@@ -50,6 +51,7 @@ public class GameEngine
         }
         return newListPlayer;
     }
+    //Ajouter méthode pour donner les jetons
     public void WhoWinGame(List<Player> allPlayers,List<Card> mainCards)
     {
         Player winner = new Player();
@@ -60,7 +62,7 @@ public class GameEngine
         if(!otherWinners.Any())
             _display.OtherWinners(otherWinners);
     }
-    public static void Init(List<Bot>bots)
+    public void Init(List<Bot>bots)
     {
         Random randomLevel=new Random();
         for(int i=1;i<=GameConfig.NumberBots;i++)
@@ -75,17 +77,15 @@ public class GameEngine
             
             bots.Add(bot);
         }
-        Console.ForegroundColor=ConsoleColor.Green;
-        Console.WriteLine("\nCommencement de la partie.");
+
+        _display.GameStart();
         foreach(Bot bot in bots)
         {
-            Console.WriteLine($"\nLe bot {bot.Name} a rejoint la partie");
+            _display.InitGameStart(bot);
             bot.OnMoneyBet+=AddBetOnMainPot;
         }
-        Console.ResetColor();
     }
-    //peut etre changer de classe
-    public void AddBetOnMainPot(int amountBet)
+    public  void AddBetOnMainPot(int amountBet)
     {
         MainPot+=amountBet;
     }
