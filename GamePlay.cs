@@ -23,7 +23,6 @@ public class GamePlay
         int countGame=1;
         while(choice!=4)
         {
-            int i=1;
             if(countGame>1)
                 options=["Rejouer","Voir les combinaisons possibles","Configuration de jeu","Quitter"];
             else
@@ -41,16 +40,74 @@ public class GamePlay
     }
     public void StartGame()
     {
-
-        GameEngine.Init(listBots);
+        var gameEngine=new GameEngine(_display,new ClassicHandEvaluator());
+        gameEngine.Init(listBots);
     }
     public void Combinations()
     {
-        
+        _display.ShowAllCombinations();
     }
     public void EditSettings()
     {
-        
+        string[] options={"Jetons de base","Mise de départ","Nombre de bots","Quitter"};
+        string[] informations={"Jetons de base","Mise de départ","Nombre de bots"};
+        string[] informationsFromGameConfig;
+        int choice=0;
+        while(choice!=4)
+        {
+            informationsFromGameConfig=new string[]{GameConfig.StartCoins.ToString(),GameConfig.StartAmountBet.ToString(),GameConfig.NumberBots.ToString()};
+            _display.ShowInformationFromGameConfig(informations,informationsFromGameConfig);
+            _display.ShowOptionsForGameConfig(options);
+            _display.AskUserForEditGameConfiguration();
+            choice=_input.IntEnter();
+            switch(choice)
+            {
+                case 1:MethodForEditCoinsAmountBetAndBots(true,false,false);break;
+                case 2:MethodForEditCoinsAmountBetAndBots(false,true,false);break;
+                case 3:MethodForEditCoinsAmountBetAndBots(false,false,true);break;
+                case 4:_display.MessageLeavingEditOfGameConfiguration();break;
+            }
+        }
+    }
+    public void MethodForEditCoinsAmountBetAndBots(bool coins,bool amountBet,bool amountBot)
+    {
+        int amount=0;
+        bool valid=false;
+        while(!valid)
+        {
+            _display.NewAmountForGameConfiguration();
+            amount=_input.IntEnter();
+            if(coins)
+            {
+               EditCoinsGestion(ref valid,amount); 
+               if(!valid)
+                    _display.ErrorMessageEditCoins();
+            }           
+            else if(amountBet)
+            {
+                EditAmountBetGestion(ref valid,amount);
+                if(!valid)
+                    _display.ErrorMessageEditAmountBet();
+            }   
+            else if(amountBot)
+            {
+                EditAmountBotGestion(ref valid,amount);
+                if(!valid)
+                    _display.ErrorMessageEditNumberBots();
+            }  
+        }
+    }
+    public void EditAmountBotGestion(ref bool valid,int amount)
+    {
+        valid=GameConfig.EditNumberBots(amount);
+    }
+    public void EditCoinsGestion(ref bool valid,int amount)
+    {
+        valid=GameConfig.EditCoins(amount);
+    }
+    public void EditAmountBetGestion(ref bool valid,int amount)
+    {
+        valid=GameConfig.EditAmountBet(amount);
     }
 
 }

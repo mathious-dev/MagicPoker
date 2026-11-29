@@ -5,7 +5,7 @@ using MagicPoker.Models;
 using MagicPoker.Models.card;
 namespace MagicPoker.Game;
 
-public class classicHandEvaluator : BasePokerHandEvaluator
+public class ClassicHandEvaluator : BasePokerHandEvaluator
 {
     
     public override (Player,List<Player>,string?) WhoWin(List<Player> listPlayers,List<Card> cardPlace)

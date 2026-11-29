@@ -122,4 +122,59 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine("\nCommencement de la partie.");
     }
+    public void ShowAllCombinations()
+    {
+        Console.WriteLine($"\n1.Flush Royale\nUne suite de chiffre de même couleur allant de l'As jusqu'au valet.\nExemple : ");
+        Console.WriteLine($"\n2.Suite Flush\nUne suite de chiffre allant de l'As jusqu'au valet.\nExemple : ");
+        Console.WriteLine($"\n3.Carré\n4 cartes du même chiffre.\nExemple : ");
+        Console.WriteLine($"\n4.Full\n3 cartes du même chiffre avec une paire.\nExemple : ");
+        Console.WriteLine($"\n5.Couleur\nToutes les cartes ont la même couleur.\nExemple : ");
+        Console.WriteLine($"\n6.Suite\nUne suite de chiffre.\nExemple : ");
+        Console.WriteLine($"\n7.Brelan\n3 cartes du même chiffre.\nExemple : ");
+        Console.WriteLine($"\n8.Double paire\n2 paires donc 2 fois des cartes du même chiffre.\nExemple : ");
+        Console.WriteLine($"\n9.Paire\n2 cartes du même chiffre.\nExemple : ");
+        Console.WriteLine($"\n10.Carte Haute\nLa carte la plus haute de votre deck.\nExemple : ");
+    }
+    public void ShowInformationFromGameConfig(string[] informations,string[]informationsFromGameConfig)
+    {
+        int i=0;
+        foreach(string information in informations)
+        {
+            Console.WriteLine($"\n{information} : {informationsFromGameConfig[i]}"); 
+            i++;
+        }
+    }
+    public void ShowOptionsForGameConfig(string[] options)
+    {
+        int i=1;
+        foreach(string option in options)
+        {
+            Console.WriteLine($"\n{i}.{option}");
+            i++;
+        }
+    }
+    public void AskUserForEditGameConfiguration()
+    {
+        Console.WriteLine("\nQue voulez-vous modifier?");
+    }
+    public void MessageLeavingEditOfGameConfiguration()
+    {
+        Console.WriteLine("\nFin des modifications...");
+    }
+    public void NewAmountForGameConfiguration()
+    {
+        Console.WriteLine("\nNouveau montant : ");
+    }
+    public void ErrorMessageEditCoins()
+    {
+        Console.WriteLine("\nLe montant doit être entre 500 et 20000 jetons et un chiffre paire");
+    }
+    public void ErrorMessageEditAmountBet()
+    {
+        Console.WriteLine("\nLe montant de mise doit être entre 50 et 10000 ,un chiffre paire et surtout inférieur au pot de base du joueur");
+    }
+    public void ErrorMessageEditNumberBots()
+    {
+        Console.WriteLine("\nLe nombre de bots doit être minimum de 2 bots et maximum de 6 bots");
+    }
 }

@@ -12,5 +12,14 @@ public interface IGameDisplay
     void ExitGame();
     void InitGameStart(Bot bot);
     void GameStart();
+    void ShowAllCombinations();
+    void ShowInformationFromGameConfig(string[] informations,string[]informationsFromGameConfig);
+    void ShowOptionsForGameConfig(string[] options);
+    void AskUserForEditGameConfiguration();
+    void MessageLeavingEditOfGameConfiguration();
+    void NewAmountForGameConfiguration();
+    void ErrorMessageEditCoins();
+    void ErrorMessageEditAmountBet();
+    void ErrorMessageEditNumberBots();
     // void MultiplePLayersWinConsole(Player player);
 }

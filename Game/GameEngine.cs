@@ -74,7 +74,6 @@ public class GameEngine
                 2=>new MiddleBot{Name="bot"+i},
                 _=>new HardBot{Name="bot"+i}
             };
-            
             bots.Add(bot);
         }
 
