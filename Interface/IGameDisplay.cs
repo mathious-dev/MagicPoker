@@ -21,5 +21,9 @@ public interface IGameDisplay
     void ErrorMessageEditCoins();
     void ErrorMessageEditAmountBet();
     void ErrorMessageEditNumberBots();
+    void AskUserName();
+    void ShowNumberRound(int countRound);
+    void PlayerLoseMessage();
+    void PlayerWinMessage();
     // void MultiplePLayersWinConsole(Player player);
 }

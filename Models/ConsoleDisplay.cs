@@ -177,4 +177,20 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine("\nLe nombre de bots doit être minimum de 2 bots et maximum de 6 bots");
     }
+    public void AskUserName()
+    {
+        Console.WriteLine("\nQuelle est votre nom? ");
+    }
+    public void ShowNumberRound(int countRound)
+    {
+        Console.WriteLine($"\n|||||||||||||||||||||||||||||||||||||||||||\nRound : {countRound}");
+    }
+    public void PlayerLoseMessage()
+    {
+        Console.WriteLine("Game Over. Vous avez perdu");
+    }
+    public void PlayerWinMessage()
+    {
+        Console.WriteLine("Félicitations. Vous avez gagné");
+    }
 }

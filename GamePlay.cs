@@ -42,7 +42,29 @@ public class GamePlay
     {
         var gameEngine=new GameEngine(_display,new ClassicHandEvaluator());
         gameEngine.Init(listBots);
+        int minBet=GameConfig.StartAmountBet;
+        int countRound=1;
+        var newPlayer=new Player();
+        var allPlayers=new List<Player>();
+        string name="";
+        Random randomBigBinder=new Random();
+
+        while(string.IsNullOrWhiteSpace(name))
+        {
+            _display.AskUserName();
+            name=_input.StringEnter();
+        }
+        newPlayer.Name=name;
+        player=newPlayer;
+        gameEngine.Init(listBots);
+        newPlayer.OnMoneyBet+=gameEngine.AddBetOnMainPot;
+        allPlayers.AddRange(listBots);
+        allPlayers.Add(player);
+        gameEngine.Game(allPlayers,player,minBet,countRound,randomBigBinder,gameEngine);
+        listBots.Clear();
+        countRound=1;
     }
+    
     public void Combinations()
     {
         _display.ShowAllCombinations();
