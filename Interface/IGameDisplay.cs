@@ -25,5 +25,7 @@ public interface IGameDisplay
     void ShowNumberRound(int countRound);
     void PlayerLoseMessage();
     void PlayerWinMessage();
+    void ShowHumanPlayerCard(Player humanPlayer);
+    void NumberTour(int handTour);
     // void MultiplePLayersWinConsole(Player player);
 }

@@ -193,4 +193,20 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine("Félicitations. Vous avez gagné");
     }
+    public void ShowHumanPlayerCard(Player humanPlayer)
+    {
+
+        Console.WriteLine($"\nles cartes du joueur {humanPlayer.Name} sont ");
+        foreach(Card card in humanPlayer.Deck)
+        {
+            if(card.Number>10)
+                Console.WriteLine($"\n{(FaceCard)card.Number} de {card.Type}");
+            else
+                Console.WriteLine($"\n{card.Number} de {card.Type}");
+        }
+    }
+    public void NumberTour(int handTour)
+    {
+        Console.WriteLine($"\n______________________________\nTour {handTour}");
+    }
 }

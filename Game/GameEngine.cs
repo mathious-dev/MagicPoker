@@ -96,7 +96,7 @@ public class GameEngine
             if(countRound==1)
                 indexPlayerBigBind=randomBigBinder.Next(0,allPlayers.Count());  
             _display.ShowNumberRound(countRound);
-            gameEngine.Round(allPlayers,minBet,indexPlayerBigBind,player);//quand tous les tours sont finis
+            gameEngine.Round(allPlayers,minBet,indexPlayerBigBind,player,gameEngine);//quand tous les tours sont finis
             if(indexPlayerBigBind+1<allPlayers.Count())
                 indexPlayerBigBind++;
             else
@@ -119,22 +119,20 @@ public class GameEngine
         else
             _display.PlayerWinMessage();
     }
-    public void Round(List<Player>allPlayers,int minBet,int indexBigBindPlayer,Player humanPlayer)
+    public void Round(List<Player>allPlayers,int minBet,int indexBigBindPlayer,Player humanPlayer,GameEngine gameEngine)
     {
         var listCards=new List<Card>();
         var listCardsOnTable=new List<Card>();
         int handTour=1;
         var firstPlayerToPlay=new Player();
-        listCards=Card.GeneralDeckCard();
-        GiveCardsStart(allPlayers,listCards);
+        listCards=Deck.GeneralDeckCard();
+        Deck.GiveCardsStart(allPlayers,listCards);
         while(handTour<5 &&allPlayers.Count(p=>!p.HasFolded)>1)
         {
             int countPlayerPlayed=0;
-            Console.ForegroundColor=ConsoleColor.DarkBlue;
-            Console.WriteLine($"\n______________________________\nTour {handTour}");
-            Console.ResetColor();
+            _display.NumberTour(handTour);
             if(humanPlayer.Name!=null)//si l'humain est toujours là 
-                humanPlayer.CheckCard();
+                _display.ShowHumanPlayerCard(humanPlayer);
             GiveCardOnTable(handTour,listCards,listCardsOnTable);
             if (allPlayers.Count(p => !p.AllIn) > 1)
             {
@@ -197,4 +195,5 @@ public class GameEngine
             WhoWin(finalActivePlayers,listCardsOnTable);
         MainPot=0;
     }
+    
 }

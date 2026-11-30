@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MagicPoker.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+917b293ce74b20c008a4f8a9a68c90675def691b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fc3eb37982cbf7a379fbd8cd10aa6ec73aabfdc7")]
 [assembly: System.Reflection.AssemblyProductAttribute("MagicPoker.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MagicPoker.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

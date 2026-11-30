@@ -15,4 +15,18 @@ public class Deck
         listCards=listCards.OrderBy(c=>Random.Shared.Next()).ToList();
         return listCards;
     }
+    public static void GiveCardsStart(List<Player>allPlayers,List<Card> listGeneralCards)
+    {
+        GiveCard(allPlayers,listGeneralCards,0);
+        GiveCard(allPlayers,listGeneralCards,1);
+    }
+    public static void GiveCard(List<Player>allPlayers,List<Card> listGeneralCards,int indexDeck)
+    {
+        foreach(Player player in allPlayers)
+        {
+            Card card=listGeneralCards.First();
+            listGeneralCards.RemoveAt(0);
+            player.Deck[indexDeck]=card;
+        }
+    }
 }
