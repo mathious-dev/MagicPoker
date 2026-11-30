@@ -29,4 +29,26 @@ public class Deck
             player.Deck[indexDeck]=card;
         }
     }
+    public static void GiveCardOnTable(int handTour,List<Card> generalDeckCards,List<Card>cardsOnTable)
+    {
+        if(handTour==2)
+            {
+                for(int i=0;i<3;i++)
+                {
+                    var card=TakeCard(generalDeckCards);
+                    cardsOnTable.Add(card);
+                }
+            }
+            else if(handTour>2&&handTour<5)
+            {
+                var card=TakeCard(generalDeckCards);
+                cardsOnTable.Add(card);
+            }
+    }
+    public static Card TakeCard(List<Card> listCards)
+    {
+        var card=listCards[0];
+        listCards.RemoveAt(0);
+        return card;
+    }
 }

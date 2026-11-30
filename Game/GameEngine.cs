@@ -129,71 +129,94 @@ public class GameEngine
         Deck.GiveCardsStart(allPlayers,listCards);
         while(handTour<5 &&allPlayers.Count(p=>!p.HasFolded)>1)
         {
-            int countPlayerPlayed=0;
             _display.NumberTour(handTour);
             if(humanPlayer.Name!=null)//si l'humain est toujours là 
-                _display.ShowHumanPlayerCard(humanPlayer);
-            GiveCardOnTable(handTour,listCards,listCardsOnTable);
+                _display.ShowPlayerCard(humanPlayer);
+            Deck.GiveCardOnTable(handTour,listCards,listCardsOnTable);
+            _display.ShowCardsPlaceOrPlayerDeck(listCardsOnTable);
             if (allPlayers.Count(p => !p.AllIn) > 1)
             {
                 if(handTour==1)
                 {
-                    if(indexBigBindPlayer<allPlayers.Count()-1)
-                    {
-                        allPlayers=allPlayers.Skip(indexBigBindPlayer+1)
-                                            .Concat(allPlayers.Take(indexBigBindPlayer+1))
-                                            .ToList();   
-                    }
                     Console.WriteLine("\n\t\t\t\t|||Mise de base|||");
-                    allPlayers.Last().Bet(minBet);
-                    allPlayers[allPlayers.Count()-2].Bet(minBet/2);
+                    if(indexBigBindPlayer==0)
+                    {
+                        allPlayers.First().Bet(minBet);
+                        allPlayers.Last().Bet(minBet/2);
+                    }
+                    else
+                    {
+                        allPlayers[indexBigBindPlayer].Bet(minBet);
+                        allPlayers[indexBigBindPlayer-1].Bet(minBet/2);
+                    }
                 }
-                while(allPlayers.Count()>countPlayerPlayed&& allPlayers.Count(p => !p.HasFolded) > 1)
+                var listTurnPlayer=new Queue<Player>(allPlayers);
+                //Ajouter LINQ pour savoir si tout le monde a joué, il manque une condition
+                while(allPlayers.Count(p => !p.HasFolded) > 1&& listTurnPlayer.Count>1)
                 {
                     Console.WriteLine($"\n\t\tLa mise minimal est de : {minBet}");
-                    foreach(Player player in allPlayers)
+                    Player player=listTurnPlayer.Dequeue();
+                    if(player is Bot bot)
                     {
-                        if (countPlayerPlayed >= allPlayers.Count() || allPlayers.Count(p => !p.HasFolded) == 1)
-                            break;
-                        if(player.AllIn||player.HasFolded)
-                        {
-                            countPlayerPlayed++;
-                            continue;// On passe directement au joueur suivant
-                        }
-                        if(player is Bot bot)
-                        {
-                            bot.BotAction(minBet,listCardsOnTable);
-                            minBet=ValidationBetForBotAndPlayerOrBetMore(bot,minBet,ref countPlayerPlayed);
-                        }
-                        else
-                        {
-                            Console.Write("\n Que voulez-vous faire?");
-                            ChoiceUser(minBet,allPlayers,humanPlayer);
-                            minBet=ValidationBetForBotAndPlayerOrBetMore(player,minBet,ref countPlayerPlayed);
-                        }
+                        bot.BotAction(minBet,listCardsOnTable);
+                        minBet=ValidationBetForBotAndPlayerOrBetMore(bot,minBet,listTurnPlayer);
                     }
+                    // foreach(Player player in allPlayers)
+                    // {
+                    //     if (countPlayerPlayed >= allPlayers.Count() || allPlayers.Count(p => !p.HasFolded) == 1)
+                    //         break;
+                    //     if(player.AllIn||player.HasFolded)
+                    //     {
+                    //         countPlayerPlayed++;
+                    //         continue;// On passe directement au joueur suivant
+                    //     }
+                    //     if(player is Bot bot)
+                    //     {
+                    //         bot.BotAction(minBet,listCardsOnTable);
+                    //         minBet=ValidationBetForBotAndPlayerOrBetMore(bot,minBet,ref countPlayerPlayed);
+                    //     }
+                    //     else
+                    //     {
+                    //         Console.Write("\n Que voulez-vous faire?");
+                    //         ChoiceUser(minBet,allPlayers,humanPlayer);
+                    //         minBet=ValidationBetForBotAndPlayerOrBetMore(player,minBet,ref countPlayerPlayed);
+                    //     }
+                    // }
                 }
             }
             var activePlayersThisRound = allPlayers.Where(p => !p.HasFolded).ToList();//répétition
-            if(handTour==4||allPlayers.All(p=>p.AllIn))
-                Player.EveryPlayerInGameShowCard(activePlayersThisRound);
-            handTour++;
-            foreach(Player p in allPlayers)
-            {
-                p.BetOfTheTour = 0;
-            }
-            ShowMainPot();
+            // if(handTour==4||allPlayers.All(p=>p.AllIn))
+            //     Player.EveryPlayerInGameShowCard(activePlayersThisRound);
+            // handTour++;
+            // foreach(Player p in allPlayers)
+            // {
+            //     p.BetOfTheTour = 0;
+            // }
+            // ShowMainPot();
         }
         var finalActivePlayers = allPlayers.Where(p => !p.HasFolded).ToList();//répétition
-        if(finalActivePlayers.Count()==1)
-        {
-            var winner= new Player();
-            winner=finalActivePlayers.First();
-            winner.PlayerWin(MainPot,null,listCardsOnTable);
-        }
-        else
-            WhoWin(finalActivePlayers,listCardsOnTable);
+        // if(finalActivePlayers.Count()==1)
+        // {
+        //     var winner= new Player();
+        //     winner=finalActivePlayers.First();
+        //     winner.PlayerWin(MainPot,null,listCardsOnTable);
+        // }
+        // else
+        //     WhoWin(finalActivePlayers,listCardsOnTable);
         MainPot=0;
     }
-    
+    public int ValidationBetForBotAndPlayerOrBetMore(Player player,int minBet,Queue<Player>listPlayersPlaying)
+    {
+        if(!player.AllIn&&player.BetOfTheRound<minBet)
+            player.PlayerSleep(); 
+            
+        else if(player.BetOfTheRound>minBet)
+        {
+            minBet=player.BetOfTheRound;
+            listPlayersPlaying.Enqueue(player);
+        }
+        // else
+            
+        return minBet;
+    }
 }
