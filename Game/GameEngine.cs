@@ -136,6 +136,7 @@ public class GameEngine
             _display.ShowCardsPlaceOrPlayerDeck(listCardsOnTable);
             if (allPlayers.Count(p => !p.AllIn) > 1)
             {
+                //Partie de la méthode pour savoir qui va faire la petite et grosse mise de départ
                 if(handTour==1)
                 {
                     Console.WriteLine("\n\t\t\t\t|||Mise de base|||");
@@ -156,32 +157,21 @@ public class GameEngine
                 {
                     Console.WriteLine($"\n\t\tLa mise minimal est de : {minBet}");
                     Player player=listTurnPlayer.Dequeue();
+                    //sécurité
+                    if(player.AllIn||player.HasFolded)
+                        continue;// On passe directement au joueur suivant
                     if(player is Bot bot)
                     {
                         bot.BotAction(minBet,listCardsOnTable);
-                        minBet=ValidationBetForBotAndPlayerOrBetMore(bot,minBet,listTurnPlayer);
+                        minBet=ValidationBetForBotAndPlayerOrBetMore(bot,minBet,listTurnPlayer,allPlayers);
                     }
-                    // foreach(Player player in allPlayers)
-                    // {
-                    //     if (countPlayerPlayed >= allPlayers.Count() || allPlayers.Count(p => !p.HasFolded) == 1)
-                    //         break;
-                    //     if(player.AllIn||player.HasFolded)
-                    //     {
-                    //         countPlayerPlayed++;
-                    //         continue;// On passe directement au joueur suivant
-                    //     }
-                    //     if(player is Bot bot)
-                    //     {
-                    //         bot.BotAction(minBet,listCardsOnTable);
-                    //         minBet=ValidationBetForBotAndPlayerOrBetMore(bot,minBet,ref countPlayerPlayed);
-                    //     }
-                    //     else
-                    //     {
-                    //         Console.Write("\n Que voulez-vous faire?");
-                    //         ChoiceUser(minBet,allPlayers,humanPlayer);
-                    //         minBet=ValidationBetForBotAndPlayerOrBetMore(player,minBet,ref countPlayerPlayed);
-                    //     }
-                    // }
+                    else
+                    {
+                        Console.Write("\n Que voulez-vous faire?");
+                        var gamePlayUser=new GamePlay();
+                        ChoiceUser(minBet,allPlayers,humanPlayer);
+                        minBet=ValidationBetForBotAndPlayerOrBetMore(player,minBet,listTurnPlayer,allPlayers);
+                    }
                 }
             }
             var activePlayersThisRound = allPlayers.Where(p => !p.HasFolded).ToList();//répétition
@@ -205,7 +195,7 @@ public class GameEngine
         //     WhoWin(finalActivePlayers,listCardsOnTable);
         MainPot=0;
     }
-    public int ValidationBetForBotAndPlayerOrBetMore(Player player,int minBet,Queue<Player>listPlayersPlaying)
+    public int ValidationBetForBotAndPlayerOrBetMore(Player player,int minBet,Queue<Player>listPlayersPlaying,List<Player>allPlayers)
     {
         if(!player.AllIn&&player.BetOfTheRound<minBet)
             player.PlayerSleep(); 
@@ -213,10 +203,21 @@ public class GameEngine
         else if(player.BetOfTheRound>minBet)
         {
             minBet=player.BetOfTheRound;
-            listPlayersPlaying.Enqueue(player);
+            ReturnPlayerIntoQueueBecauseOfRaiseBet(listPlayersPlaying,allPlayers,player);
         }
-        // else
-            
         return minBet;
+    }
+    public void ReturnPlayerIntoQueueBecauseOfRaiseBet(Queue<Player>listPlayersPlaying,List<Player>allPlayers,Player playerRaising)
+    {
+        foreach(Player player in allPlayers)
+        {
+            //on évite de remettre le joueur qui vient d'augmenter la mise
+            if(player==playerRaising)
+                continue;
+            if(!player.AllIn&&!player.HasFolded&&!listPlayersPlaying.Contains(player))
+            {
+                listPlayersPlaying.Enqueue(player);
+            }
+        }
     }
 }
