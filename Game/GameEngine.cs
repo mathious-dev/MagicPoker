@@ -8,37 +8,40 @@ public class GameEngine
 {
     //Variables de stockage du contrat (interface)
     private readonly IGameDisplay _display;
+    private readonly IActionUser _actionUser;
     private  IHandEvaluator _handEvaluator;
     public int MainPot=0;
     //On stocke ensuite dans les variable du constructeur pour des raisons de sécurité et surtout éviter des bugs
-    public GameEngine(IGameDisplay display,IHandEvaluator handEvaluator)
+    public GameEngine(IGameDisplay display,IHandEvaluator handEvaluator,IActionUser actionUser)
     {
         _display=display;
         _handEvaluator=handEvaluator;
+        _actionUser=actionUser;
     }
     public void SetHandEvaluator(IHandEvaluator newEvaluator)
     {
         _handEvaluator = newEvaluator;
     }
-    // public void MultiplePLayersWin(int mainPot,List<Player>othersWinners,Player winner,string? combination,List<Card>mainCards)
-    // {
-    //     var allWinners=new List<Player>();
-    //     allWinners.AddRange(othersWinners);
-    //     allWinners.Add(winner);
-    //     int countPlayer=allWinners.Count();
-    //     int amount=mainPot/countPlayer;
-    //     int lastCoins=mainPot % countPlayer;
-    //     foreach(Player player in allWinners )
-    //     {
-    //         player.PlayerWin(amount,combination,mainCards);
-    //         _display.MultiplePLayersWinConsole(countPlayer);
-    //     }
-    //     if(lastCoins>0)
-    //     {
-    //         winner.Coin+=lastCoins;
-    //         Console.WriteLine($"\n le gagnant principal {winner} reçoit les jetons restants qui sont de {lastCoins} jetons");
-    //     }
-    // }
+    //peut être faire un système de caisse spécial avec les jetons restants
+    public void MultiplePLayersWin(List<Player>otherWinners,Player winner,string? combination,List<Card>mainCards)
+    {
+        var allWinners=new List<Player>();
+        allWinners.AddRange(otherWinners);
+        allWinners.Add(winner);
+        int countPlayer=allWinners.Count();
+        int amount=MainPot/countPlayer;
+        int lastCoins=MainPot % countPlayer;
+        foreach(Player player in allWinners)
+        {
+            player.AddCoins(amount);
+            _display.MultiplePLayersWinConsole(countPlayer);
+        }
+        if(lastCoins>0)
+        {
+            winner.Coin+=lastCoins;
+            Console.WriteLine($"\n le gagnant principal {winner} reçoit les jetons restants qui sont de {lastCoins} jetons");
+        }
+    }
     public List<Player> RemoveLoserPlayer(List<Player> players)
     {
         var newListPlayer=new List<Player>();
@@ -54,13 +57,16 @@ public class GameEngine
     //Ajouter méthode pour donner les jetons
     public void WhoWinGame(List<Player> allPlayers,List<Card> mainCards)
     {
-        Player winner = new Player();
-        var otherWinners=new List<Player>();
         string? combination;
-        (winner,otherWinners,combination)=_handEvaluator.WhoWin(allPlayers,mainCards);
+        (var winner,var otherWinners,combination)=_handEvaluator.WhoWin(allPlayers,mainCards);
         _display.Winner(winner,combination);
         if(!otherWinners.Any())
+        {
             _display.OtherWinners(otherWinners);
+            MultiplePLayersWin(otherWinners,winner,combination,mainCards);
+        }
+        else
+            winner.AddCoins(MainPot);   
     }
     public void Init(List<Bot>bots)
     {
@@ -168,31 +174,30 @@ public class GameEngine
                     else
                     {
                         Console.Write("\n Que voulez-vous faire?");
-                        var gamePlayUser=new GamePlay();
-                        ChoiceUser(minBet,allPlayers,humanPlayer);
+                        _actionUser.ChoiceUser(minBet,allPlayers,humanPlayer);
                         minBet=ValidationBetForBotAndPlayerOrBetMore(player,minBet,listTurnPlayer,allPlayers);
                     }
                 }
             }
             var activePlayersThisRound = allPlayers.Where(p => !p.HasFolded).ToList();//répétition
-            // if(handTour==4||allPlayers.All(p=>p.AllIn))
-            //     Player.EveryPlayerInGameShowCard(activePlayersThisRound);
-            // handTour++;
-            // foreach(Player p in allPlayers)
-            // {
-            //     p.BetOfTheTour = 0;
-            // }
-            // ShowMainPot();
+            if(handTour==4||allPlayers.All(p=>p.AllIn))
+                _display.EveryPlayerInGameShowCard(activePlayersThisRound);
+            handTour++;
+            foreach(Player p in allPlayers)
+            {
+                p.BetOfTheTour = 0;
+            }
+            _display.ShowMainPot(MainPot);
         }
         var finalActivePlayers = allPlayers.Where(p => !p.HasFolded).ToList();//répétition
-        // if(finalActivePlayers.Count()==1)
-        // {
-        //     var winner= new Player();
-        //     winner=finalActivePlayers.First();
-        //     winner.PlayerWin(MainPot,null,listCardsOnTable);
-        // }
-        // else
-        //     WhoWin(finalActivePlayers,listCardsOnTable);
+        if(finalActivePlayers.Count()==1)
+        {
+            var winner= new Player();
+            winner=finalActivePlayers.First();
+            // WhoWinGame(MainPot,null,listCardsOnTable);
+        }
+        else
+            WhoWinGame(finalActivePlayers,listCardsOnTable);
         MainPot=0;
     }
     public int ValidationBetForBotAndPlayerOrBetMore(Player player,int minBet,Queue<Player>listPlayersPlaying,List<Player>allPlayers)

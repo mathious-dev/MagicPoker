@@ -6,15 +6,18 @@ namespace MagicPoker;
 
 public class ConsoleDisplay : IGameDisplay
 {
-    //Ajouter tous les affichages dans cette classe
-    // public  void EveryPlayerInGameShowCard(List<Player> players)
-    // {
-    //     foreach(Player player in players)
-    //     {
-    //         player.CheckCard();
-    //     }
-    // }
-
+    // Ajouter tous les affichages dans cette classe
+    public void EveryPlayerInGameShowCard(List<Player> players)
+    {
+        foreach(Player player in players)
+        {
+            ShowPlayerCard(player);
+        }
+    }
+    public void ShowMainPot(int mainPot)
+    {
+        Console.WriteLine($"\nLe pot est de : {mainPot} jetons.");
+    }
     /*
     *Méthodes d'affichage qui concerne les joueurs*
     */

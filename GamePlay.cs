@@ -4,7 +4,7 @@ using MagicPoker.Models;
 using MagicPoker.Game;
 namespace MagicPoker;
 
-public class GamePlay
+public class GamePlay : IActionUser
 {
     Player player=new Player();
     List<Bot> listBots=new List<Bot>();
@@ -40,7 +40,7 @@ public class GamePlay
     }
     public void StartGame()
     {
-        var gameEngine=new GameEngine(_display,new ClassicHandEvaluator());
+        var gameEngine=new GameEngine(_display,new ClassicHandEvaluator(),this);
         gameEngine.Init(listBots);
         int minBet=GameConfig.StartAmountBet;
         int countRound=1;

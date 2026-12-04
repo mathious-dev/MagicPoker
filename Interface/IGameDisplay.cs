@@ -41,5 +41,8 @@ public interface IGameDisplay
     void PlayerFollowBet(Player player);
     void PlayerSleepConsole(Player player);
     void PlayerCheckCoins(Player player);
+    void EveryPlayerInGameShowCard(List<Player> players);
+    void ShowMainPot(int mainPot);
+    void MultiplePLayersWinConsole(int countPlayer);
     // void MultiplePLayersWinConsole(Player player);
 }
