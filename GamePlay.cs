@@ -41,7 +41,6 @@ public class GamePlay : IActionUser
     public void StartGame()
     {
         var gameEngine=new GameEngine(_display,new ClassicHandEvaluator(),this);
-        gameEngine.Init(listBots);
         int minBet=GameConfig.StartAmountBet;
         int countRound=1;
         var newPlayer=new Player();

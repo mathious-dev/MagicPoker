@@ -76,9 +76,9 @@ public class GameEngine
             int randomNumber=Random.Shared.Next(1,4);
             Bot bot=randomNumber switch
             {
-                1=>new EasyBot{Name="bot"+i},
-                2=>new MiddleBot{Name="bot"+i},
-                _=>new HardBot{Name="bot"+i}
+                1=>new EasyBot(_display){Name="bot"+i},
+                2=>new MiddleBot(_display){Name="bot"+i},
+                _=>new HardBot(_display){Name="bot"+i}
             };
             bots.Add(bot);
         }
@@ -168,7 +168,7 @@ public class GameEngine
                         continue;// On passe directement au joueur suivant
                     if(player is Bot bot)
                     {
-                        bot.BotAction(minBet,listCardsOnTable);
+                        bot.BotAction(minBet,listCardsOnTable,player);
                         minBet=ValidationBetForBotAndPlayerOrBetMore(bot,minBet,listTurnPlayer,allPlayers);
                     }
                     else

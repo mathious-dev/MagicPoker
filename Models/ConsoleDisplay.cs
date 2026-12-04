@@ -43,9 +43,13 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine($"\nVotre mise : {player.BetOfTheRound}");
     }
-    public void PlayerAllInConsole()
+    public void HumanPlayerAllInConsole()
     {
         Console.WriteLine("\nVous avez tout miser !" );
+    }
+    public void PlayerAllInConsole(Player player)
+    {
+        Console.WriteLine($"\nLe joueur {player.Name} tout miser !" );
     }
     public void PlayerBet(Player player,int amountBet)
     {

@@ -44,5 +44,8 @@ public interface IGameDisplay
     void EveryPlayerInGameShowCard(List<Player> players);
     void ShowMainPot(int mainPot);
     void MultiplePLayersWinConsole(int countPlayer);
+    void PlayerBet(Player player,int amountBet);
+    void HumanPlayerAllInConsole();
+    void PlayerAllInConsole(Player player);
     // void MultiplePLayersWinConsole(Player player);
 }

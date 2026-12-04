@@ -1,8 +1,10 @@
 ﻿using MagicPoker.Models.bot;
+using MagicPoker.Interface;
 namespace MagicPoker.Models.bot;
 
 public class MiddleBot : Bot
 {
+    public MiddleBot(IGameDisplay gameDisplay) : base(gameDisplay){}
     public override void ProbabilityBet(int highestValue,int combinationInt,int maxCoin,ref int betMin,ref int betMax,int minBetOnTable)
     {
         switch (combinationInt)
