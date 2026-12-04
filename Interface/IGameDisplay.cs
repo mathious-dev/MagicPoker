@@ -28,5 +28,18 @@ public interface IGameDisplay
     void ShowPlayerCard(Player player);
     void NumberTour(int handTour);
     void ShowCardsPlaceOrPlayerDeck(IEnumerable<Card> cards);
+    void PlayerCheckCard(Player player);
+    void PlayerCheckBet(Player player);
+    void AllPlayerInformations(List<Player>allPlayersInGame,int minBet);
+    void MessageIfMinBetIsHigherThanCoinOfPlayer(int minBet,Player player);
+    void ErrorMessageFromOption();
+    void MessageForAmountToBet();
+    void ErrorMessageFromBet(int minBet);
+    void RevokeMessageFromBetWithOption();
+    void RevokeMessage();
+    void ErrorMessageFromBetTooMuchBet();
+    void PlayerFollowBet(Player player);
+    void PlayerSleepConsole(Player player);
+    void PlayerCheckCoins(Player player);
     // void MultiplePLayersWinConsole(Player player);
 }

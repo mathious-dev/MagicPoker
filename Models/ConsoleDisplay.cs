@@ -21,7 +21,7 @@ public class ConsoleDisplay : IGameDisplay
     /*
     *Méthode pour qu'un joueur regarde une nouvelle fois ces cartes*
     */
-    public  void PlayerCheckCard(Player player)
+    public void PlayerCheckCard(Player player)
     {
         Console.WriteLine($"\nVos cartes sont ");
         foreach(Card card in player.Deck)
@@ -32,11 +32,11 @@ public class ConsoleDisplay : IGameDisplay
                 Console.WriteLine($"\n{card.Number} de {card.Type}");
         }
     }
-    public  void PlayerSleepConsole(Player player)
+    public void PlayerSleepConsole(Player player)
     {
         Console.WriteLine($"\nLe joueur {player.Name} s'est couché");
     }
-    public  void CheckBet(Player player)
+    public  void PlayerCheckBet(Player player)
     {
         Console.WriteLine($"\nVotre mise : {player.BetOfTheRound}");
     }
@@ -212,5 +212,49 @@ public class ConsoleDisplay : IGameDisplay
     public void ShowCardOnTable()
     {
         
+    }
+    public void AllPlayerInformations(List<Player>allPlayersInGame,int minBet)
+    {
+        foreach(Player player in allPlayersInGame)
+        {
+            if(player.BetOfTheRound>0)
+                Console.WriteLine($"\n joueur {player.Name} a misé {player.BetOfTheRound}.");
+            else
+                Console.WriteLine($"\n joueur {player.Name} est couché.");
+        }
+        Console.WriteLine($"\nLa mise minimal est de {minBet}.");
+    }
+    public void PlayerCheckCoins(Player player)
+    {
+        Console.WriteLine($"\nVous avez {player.Coin} jetons");
+    }
+    public void MessageIfMinBetIsHigherThanCoinOfPlayer(int minBet,Player player)
+    {
+        Console.WriteLine($"\nLe minimum a miser est de {minBet}, ce qui est supérieur à votre pot {player.Coin} Voulez-vous all-in? \n1.OUI\n2.NON, vous vous couchez");
+    }
+    public void ErrorMessageFromOption()
+    {
+        Console.WriteLine("\nVous devez choisir une option !");
+    }
+    public void MessageForAmountToBet()
+    {
+        Console.WriteLine("\nEntrez le montant a miser");
+    }
+    public void ErrorMessageFromBet(int minBet)
+    {
+        Console.WriteLine($"\nVous devez misez plus ou égal que {minBet} !");
+    }
+    public void RevokeMessageFromBetWithOption()
+    {
+        Console.WriteLine("\nAnnuler?\n 1.OUI\n2.NON");
+    }
+    public void RevokeMessage()
+    {
+        Console.WriteLine("\nAnnulation...");
+    }
+    public void ErrorMessageFromBetTooMuchBet()
+    {
+        Console.WriteLine("\nErreur de montant vous ne pouvez pas mettre plus que votre pot\nVoulez-vous all-in?");
+        Console.WriteLine("\n1.OUI\n2.NON");
     }
 }

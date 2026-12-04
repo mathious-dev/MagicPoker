@@ -138,32 +138,15 @@ public class GamePlay
         string[] tab={"Miser","Suivre","Se coucher","Consulter vos informations","Voir les informations principales"};
         while(!playerHasBetOrFinish)
         {
-            int i=1;
-            foreach(string sentenceChoice in tab)
-            {
-                Console.WriteLine($"\n{i}.{sentenceChoice}");
-                i++;
-            }
-            choice=Gestion.IntEnter();
+            _display.ShowMenuOption(tab);
+            choice=_input.IntEnter();
             switch(choice)
             {
                 case 1:UserBet(minBet,humanPlayer,ref playerHasBetOrFinish);break;
-                case 2 : 
-                humanPlayer.FollowBet(minBet);
-                playerHasBetOrFinish = true;
-                break;
-                case 3:playerHasBetOrFinish = true;humanPlayer.PlayerSleep();break;
-                case 4:humanPlayer.CheckCard();humanPlayer.CheckBet();break;
-                case 5:
-                foreach(Player player in allPlayersInGame)
-                {
-                    if(player.BetOfTheRound>0)
-                        Console.WriteLine($"\n joueur {player.Name} a misé {player.BetOfTheRound}");
-                    else
-                        Console.WriteLine($"\n joueur {player.Name} est couché");
-                }
-                Console.WriteLine($"\nLe pot principal est de {MainPot} et la mise minimal est de {minBet}");
-                break;
+                case 2:humanPlayer.FollowBet(minBet);playerHasBetOrFinish = true;_display.PlayerFollowBet(humanPlayer);break;
+                case 3:playerHasBetOrFinish = true;humanPlayer.PlayerSleep();_display.PlayerSleepConsole(humanPlayer);break;
+                case 4:_display.PlayerCheckCard(humanPlayer);_display.PlayerCheckBet(humanPlayer);break;
+                case 5:_display.AllPlayerInformations(allPlayersInGame,minBet);break;
             }
         }
     }
@@ -171,7 +154,7 @@ public class GamePlay
     {
         bool finish=false;
         int amountBet=0;
-        Console.WriteLine($"\nVous avez {humanPlayer.Coin} jetons");
+        _display.PlayerCheckBet(humanPlayer);
         while(!finish)
         {
             int stop=0;
@@ -179,15 +162,15 @@ public class GamePlay
             int SecondAllInChoice=0;
             if(minBet>humanPlayer.Coin)
             {
-                Console.WriteLine($"\nLe minimum a miser est de {minBet}, ce qui est supérieur à votre pot {humanPlayer.Coin} Voulez-vous all-in? \n1.OUI\n2.NON, vous vous couchez");
+                _display.MessageIfMinBetIsHigherThanCoinOfPlayer(minBet,humanPlayer);
                 while(AllInChoice!=1&&AllInChoice!=2)
                 {
-                    AllInChoice=Gestion.IntEnter();
+                    AllInChoice=_input.IntEnter();
                     if(AllInChoice==1)
                     {
                         humanPlayer.PlayerAllIn();
                         hasBetOrFinish=true;
-                        humanPlayer.CheckBet();
+                        _display.PlayerCheckBet(humanPlayer);
                         finish=true;
                     }
                         
@@ -198,52 +181,51 @@ public class GamePlay
                         finish = true;
                     }
                     else
-                        Console.WriteLine("\nVous devez choisir une option !");
+                        _display.ErrorMessageFromOption();
                 }
                 continue; // Force à repartir au début du while
             }
-            Console.WriteLine("\nEntrez le montant a miser");
-            amountBet=Gestion.IntEnter();
+            _display.MessageForAmountToBet();
+            amountBet=_input.IntEnter();
             if(amountBet<minBet)
             {
-                Console.WriteLine($"\nVous devez misez plus ou égal que {minBet} !");
+                _display.ErrorMessageFromBet(minBet);
                 while(stop!=1&&stop!=2)
                 {
-                    Console.WriteLine("\nAnnuler?\n 1.OUI\n2.NON");
-                    stop=Gestion.IntEnter();
+                    _display.RevokeMessageFromBetWithOption();
+                    stop=_input.IntEnter();
                     if(stop==1)
                     {
                         hasBetOrFinish=false;
-                        Console.WriteLine("\nAnnulation...");
+                        _display.RevokeMessage();
                         finish=true;
                     }
                     else if(stop != 1 && stop != 2)
                     {
-                        Console.WriteLine("\nVous devez choisir une option !");
+                        _display.ErrorMessageFromOption();
                     } 
                 }
             }
             else if(amountBet>humanPlayer.Coin)
             {
-                Console.WriteLine("\nErreur de montant vous ne pouvez pas mettre plus que votre pot\nVoulez-vous all-in?");
-                Console.WriteLine("\n1.OUI\n2.NON");
+                _display.ErrorMessageFromBetTooMuchBet();
                 while(SecondAllInChoice!=1&&SecondAllInChoice!=2)
                 {
-                    SecondAllInChoice=Gestion.IntEnter();
+                    SecondAllInChoice=_input.IntEnter();
                     if(SecondAllInChoice==1)
                         humanPlayer.PlayerAllIn();
                     else if(SecondAllInChoice==2)
-                        Console.WriteLine("\nAnnulation...");
+                        _display.RevokeMessage();
                     else
-                        Console.WriteLine("\nVous devez choisir une option!");
+                        _display.ErrorMessageFromOption();
                 }
             }
             else
             {
                 humanPlayer.Bet(amountBet);
                 hasBetOrFinish=true;
-                Console.WriteLine($"\nVotre pot est de {humanPlayer.Coin}");
-                Console.WriteLine($"\nVotre mise totale est de {humanPlayer.BetOfTheRound}");
+                _display.PlayerCheckCoins(humanPlayer);
+                _display.PlayerCheckBet(humanPlayer);
                 finish=true;
             }
         }
