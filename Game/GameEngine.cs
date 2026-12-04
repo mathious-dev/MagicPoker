@@ -139,7 +139,7 @@ public class GameEngine
             if(humanPlayer.Name!=null)//si l'humain est toujours là 
                 _display.ShowPlayerCard(humanPlayer);
             Deck.GiveCardOnTable(handTour,listCards,listCardsOnTable);
-            _display.ShowCardsPlaceOrPlayerDeck(listCardsOnTable);
+            _display.ShowCardOnTable(listCardsOnTable);
             if (allPlayers.Count(p => !p.AllIn) > 1)
             {
                 //Partie de la méthode pour savoir qui va faire la petite et grosse mise de départ
@@ -159,9 +159,9 @@ public class GameEngine
                 }
                 var listTurnPlayer=new Queue<Player>(allPlayers);
                 //Ajouter LINQ pour savoir si tout le monde a joué, il manque une condition
-                while(allPlayers.Count(p => !p.HasFolded) > 1&& listTurnPlayer.Count>1)
+                while(allPlayers.Count(p => !p.HasFolded) > 1&& listTurnPlayer.Count>1&&listTurnPlayer.Count>0)
                 {
-                    Console.WriteLine($"\n\t\tLa mise minimal est de : {minBet}");
+                    _display.ShowMinBet(minBet);
                     Player player=listTurnPlayer.Dequeue();
                     //sécurité
                     if(player.AllIn||player.HasFolded)

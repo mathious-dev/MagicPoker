@@ -49,7 +49,7 @@ public class ConsoleDisplay : IGameDisplay
     }
     public void PlayerAllInConsole(Player player)
     {
-        Console.WriteLine($"\nLe joueur {player.Name} tout miser !" );
+        Console.WriteLine($"\nLe joueur {player.Name} a tout miser !" );
     }
     public void PlayerBet(Player player,int amountBet)
     {
@@ -63,31 +63,7 @@ public class ConsoleDisplay : IGameDisplay
     /*
     *Méthodes d'affichage qui concerne la partie*
     */
-    public void ShowCardsPlaceOrPlayerDeck(IEnumerable<Card> cards)
-    {
-        if(cards.Any())//si c'est une liste donc les cartes sur la table
-        {
-            Console.WriteLine($"\nVoici les cartes sur la table\n");
-            foreach(Card card in cards)
-            {
-                if(card.Number>10)
-                    Console.WriteLine($"{(FaceCard)card.Number} de {card.Type} ");
-                else
-                    Console.WriteLine($" {card.Number} de {card.Type}");
-            }
-        }
-        else if(cards!=null)//si c'est un tableau donc le Deck du joueur
-        {
-            Console.WriteLine($"\nVoici les cartes du joueur\n");
-            foreach(Card card in cards)
-            {
-                if(card.Number>10)
-                    Console.WriteLine($"{(FaceCard)card.Number} de {card.Type} ");
-                else
-                    Console.WriteLine($" {card.Number} de {card.Type}");
-            }
-        }
-    }
+    
     public void MultiplePLayersWinConsole(int countPlayer)
     {
         Console.WriteLine($"\n{countPlayer} joueurs ont gagné, le pot est donc partagé");
@@ -216,9 +192,19 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine($"\n______________________________\nTour {handTour}");
     }
-    public void ShowCardOnTable()
+    public void ShowCardOnTable(List<Card> cards)
     {
-        
+        if(cards.Any())
+        {
+            Console.WriteLine($"\nVoici les cartes sur la table\n");
+            foreach(Card card in cards)
+            {
+                if(card.Number>10)
+                    Console.WriteLine($"{(FaceCard)card.Number} de {card.Type} ");
+                else
+                    Console.WriteLine($" {card.Number} de {card.Type}");
+            }
+        }
     }
     public void AllPlayerInformations(List<Player>allPlayersInGame,int minBet)
     {
@@ -229,6 +215,10 @@ public class ConsoleDisplay : IGameDisplay
             else
                 Console.WriteLine($"\n joueur {player.Name} est couché.");
         }
+        ShowMinBet(minBet);
+    }
+    public void ShowMinBet(int minBet)
+    {
         Console.WriteLine($"\nLa mise minimal est de {minBet}.");
     }
     public void PlayerCheckCoins(Player player)

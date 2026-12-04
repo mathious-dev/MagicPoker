@@ -27,7 +27,6 @@ public interface IGameDisplay
     void PlayerWinMessage();
     void ShowPlayerCard(Player player);
     void NumberTour(int handTour);
-    void ShowCardsPlaceOrPlayerDeck(IEnumerable<Card> cards);
     void PlayerCheckCard(Player player);
     void PlayerCheckBet(Player player);
     void AllPlayerInformations(List<Player>allPlayersInGame,int minBet);
@@ -47,5 +46,6 @@ public interface IGameDisplay
     void PlayerBet(Player player,int amountBet);
     void HumanPlayerAllInConsole();
     void PlayerAllInConsole(Player player);
-    // void MultiplePLayersWinConsole(Player player);
+    void ShowCardOnTable(List<Card> cards);
+    void ShowMinBet(int minBet);
 }
