@@ -103,12 +103,12 @@ public class GameEngine
                 indexPlayerBigBind=randomBigBinder.Next(0,allPlayers.Count());  
             _display.ShowNumberRound(countRound);
             gameEngine.Round(allPlayers,minBet,indexPlayerBigBind,player,gameEngine);//quand tous les tours sont finis
+            allPlayers=gameEngine.RemoveLoserPlayer(allPlayers);
             if(indexPlayerBigBind+1<allPlayers.Count())
                 indexPlayerBigBind++;
             else
                 indexPlayerBigBind=0;
             countRound++;
-            allPlayers=gameEngine.RemoveLoserPlayer(allPlayers);
             double newBetMin=countRound/10;
             if(newBetMin<1)
                 minBet=50;
@@ -131,6 +131,7 @@ public class GameEngine
         var listCardsOnTable=new List<Card>();
         int handTour=1;
         var firstPlayerToPlay=new Player();
+        var listTurnPlayer=new Queue<Player>();
         listCards=Deck.GeneralDeckCard();
         Deck.GiveCardsStart(allPlayers,listCards);
         while(handTour<5 &&allPlayers.Count(p=>!p.HasFolded)>1)
@@ -140,7 +141,7 @@ public class GameEngine
                 _display.ShowPlayerCard(humanPlayer);
             Deck.GiveCardOnTable(handTour,listCards,listCardsOnTable);
             _display.ShowCardOnTable(listCardsOnTable);
-            if (allPlayers.Count(p => !p.AllIn) > 1)
+            if (allPlayers.Count(p => !p.HasFolded && !p.AllIn) > 1)
             {
                 //Partie de la méthode pour savoir qui va faire la petite et grosse mise de départ
                 if(handTour==1)
@@ -149,23 +150,26 @@ public class GameEngine
                     if(indexBigBindPlayer==0)
                     {
                         allPlayers.First().Bet(minBet);
+                        _display.PlayerBet(allPlayers.First(),minBet);
                         allPlayers.Last().Bet(minBet/2);
+                        _display.PlayerBet(allPlayers.Last(),minBet/2);
                     }
                     else
                     {
                         allPlayers[indexBigBindPlayer].Bet(minBet);
+                        _display.PlayerBet(allPlayers[indexBigBindPlayer],minBet);
                         allPlayers[indexBigBindPlayer-1].Bet(minBet/2);
+                         _display.PlayerBet(allPlayers[indexBigBindPlayer-1],minBet/2);
                     }
                 }
-                var listTurnPlayer=new Queue<Player>(allPlayers);
-                //Ajouter LINQ pour savoir si tout le monde a joué, il manque une condition
-                while(allPlayers.Count(p => !p.HasFolded) > 1&& listTurnPlayer.Count>1&&listTurnPlayer.Count>0)
+                listTurnPlayer=MakePlayerQueue(handTour,indexBigBindPlayer,allPlayers);
+                while(allPlayers.Count(p => !p.HasFolded) > 1&&listTurnPlayer.Count>0)
                 {
-                    _display.ShowMinBet(minBet);
                     Player player=listTurnPlayer.Dequeue();
                     //sécurité
                     if(player.AllIn||player.HasFolded)
                         continue;// On passe directement au joueur suivant
+                    _display.ShowMinBet(minBet);
                     if(player is Bot bot)
                     {
                         bot.BotAction(minBet,listCardsOnTable,player);
@@ -203,8 +207,10 @@ public class GameEngine
     public int ValidationBetForBotAndPlayerOrBetMore(Player player,int minBet,Queue<Player>listPlayersPlaying,List<Player>allPlayers)
     {
         if(!player.AllIn&&player.BetOfTheRound<minBet)
+        {
             player.PlayerSleep(); 
-            
+            _display.PlayerSleepConsole(player);
+        }    
         else if(player.BetOfTheRound>minBet)
         {
             minBet=player.BetOfTheRound;
@@ -214,6 +220,8 @@ public class GameEngine
     }
     public void ReturnPlayerIntoQueueBecauseOfRaiseBet(Queue<Player>listPlayersPlaying,List<Player>allPlayers,Player playerRaising)
     {
+        //Il faut changer l'ordre pour que le joueur après celui qui a augmenter la mise joue dabord
+        int startIndex=allPlayers.IndexOf(playerRaising);
         foreach(Player player in allPlayers)
         {
             //on évite de remettre le joueur qui vient d'augmenter la mise
@@ -224,5 +232,28 @@ public class GameEngine
                 listPlayersPlaying.Enqueue(player);
             }
         }
+    }
+    public Queue<Player> MakePlayerQueue(int handTour,int indexBigBindPlayer,List<Player> allPlayers)
+    {
+        var listTurnPlayer=new Queue<Player>();
+        if(handTour==1)
+        {
+            //c'est celui après la grosse mise qui doit commencer
+            if(indexBigBindPlayer==allPlayers.Count()-1)
+                listTurnPlayer=new Queue<Player>(allPlayers);  
+            else
+                listTurnPlayer=new Queue<Player>(allPlayers.Skip(indexBigBindPlayer+1).Concat(allPlayers.Take(indexBigBindPlayer+1)));
+        }
+        else
+        {
+            //c'est celui qui fait la petite mise qui doit commencer
+            if(indexBigBindPlayer==1)
+                listTurnPlayer=new Queue<Player>(allPlayers);
+            else if(indexBigBindPlayer==0)
+                listTurnPlayer=new Queue<Player>(allPlayers.Skip(allPlayers.Count()-1).Concat(allPlayers.Take(allPlayers.Count()-1)));
+            else
+                listTurnPlayer=new Queue<Player>(allPlayers.Skip(indexBigBindPlayer-1).Concat(allPlayers.Take(indexBigBindPlayer-1)));
+        }
+        return listTurnPlayer;
     }
 }

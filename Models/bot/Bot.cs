@@ -30,6 +30,8 @@ public abstract class Bot : Player
                 Bet(amountBet);
             }
         }
+        else
+            _gameDisplay.PlayerSleepConsole(player);
     }
     public (int,int) EvaluateDeck(Card[] cardsOfBot,List<Card>?cardsOnTable)
     {
