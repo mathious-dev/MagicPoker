@@ -220,36 +220,31 @@ public class GameEngine
     }
     public void ReturnPlayerIntoQueueBecauseOfRaiseBet(Queue<Player>listPlayersPlaying,List<Player>allPlayers,Player playerRaising)
     {
-        //Il faut changer l'ordre pour que le joueur après celui qui a augmenter la mise joue dabord
-        int startIndex=allPlayers.IndexOf(playerRaising);
-        foreach(Player player in allPlayers)
+        var secondListAllPlayer=new List<Player>();
+        //On va prendre tous les joueurs après celui qui a mis une plus grosse mise et ne pas prendre ce joueur en question
+        int raisingIndex=allPlayers.IndexOf(playerRaising);
+        //sécurité
+        if (allPlayers == null || allPlayers.Count == 0 || raisingIndex < 0)
+            return;
+        
+        secondListAllPlayer=new List<Player>(allPlayers.Skip(raisingIndex+1).Concat(allPlayers.Take(raisingIndex)).Where(p=>p!=playerRaising&&!p.AllIn&&!p.HasFolded));
+        listPlayersPlaying.Clear();
+        foreach(Player player in secondListAllPlayer)
         {
-            //on évite de remettre le joueur qui vient d'augmenter la mise
-            if(player==playerRaising)
-                continue;
-            if(!player.AllIn&&!player.HasFolded&&!listPlayersPlaying.Contains(player))
-            {
-                listPlayersPlaying.Enqueue(player);
-            }
+            listPlayersPlaying.Enqueue(player);
         }
     }
     public Queue<Player> MakePlayerQueue(int handTour,int indexBigBindPlayer,List<Player> allPlayers)
     {
         var listTurnPlayer=new Queue<Player>();
         if(handTour==1)
-        {
+
             //c'est celui après la grosse mise qui doit commencer
-            if(indexBigBindPlayer==allPlayers.Count()-1)
-                listTurnPlayer=new Queue<Player>(allPlayers);  
-            else
-                listTurnPlayer=new Queue<Player>(allPlayers.Skip(indexBigBindPlayer+1).Concat(allPlayers.Take(indexBigBindPlayer+1)));
-        }
+            listTurnPlayer=new Queue<Player>(allPlayers.Skip(indexBigBindPlayer+1).Concat(allPlayers.Take(indexBigBindPlayer+1)));
         else
         {
             //c'est celui qui fait la petite mise qui doit commencer
-            if(indexBigBindPlayer==1)
-                listTurnPlayer=new Queue<Player>(allPlayers);
-            else if(indexBigBindPlayer==0)
+            if(indexBigBindPlayer==0)
                 listTurnPlayer=new Queue<Player>(allPlayers.Skip(allPlayers.Count()-1).Concat(allPlayers.Take(allPlayers.Count()-1)));
             else
                 listTurnPlayer=new Queue<Player>(allPlayers.Skip(indexBigBindPlayer-1).Concat(allPlayers.Take(indexBigBindPlayer-1)));
