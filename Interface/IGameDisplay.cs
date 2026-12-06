@@ -48,4 +48,7 @@ public interface IGameDisplay
     void PlayerAllInConsole(Player player);
     void ShowCardOnTable(List<Card> cards);
     void ShowMinBet(int minBet);
+    void PlayerShowBetOfTheRound(Player player);
+    void AskPlayerWhatDoesHeWantToDo();
+    void ShowFirstMinBet();
 }

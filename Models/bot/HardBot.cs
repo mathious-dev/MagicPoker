@@ -4,7 +4,7 @@ namespace MagicPoker.Models.bot;
 
 public class HardBot : Bot
 {
-    public HardBot(IGameDisplay gameDisplay) : base(gameDisplay){}
+    // public HardBot(IGameDisplay gameDisplay) : base(gameDisplay){}
     public override void ProbabilityBet(int highestValue,int combinationInt,int maxCoin,ref int betMin,ref int betMax,int minBetOnTable)
     {
         switch (combinationInt)

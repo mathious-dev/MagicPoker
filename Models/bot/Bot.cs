@@ -6,11 +6,11 @@ namespace MagicPoker.Models.bot;
 
 public abstract class Bot : Player
 {
-    private readonly IGameDisplay _gameDisplay;
-    public Bot(IGameDisplay gameDisplay)
-    {   
-        _gameDisplay=gameDisplay;
-    }
+    // private readonly IGameDisplay _gameDisplay;
+    // public Bot(IGameDisplay gameDisplay)
+    // {   
+    //     _gameDisplay=gameDisplay;
+    // }
     public abstract void ProbabilityBet(int highestValue,int combinationInt,int maxCoin,ref int betMin,ref int betMax,int minBetOnTable);
     public abstract bool Bluff();
     public void BotAction(int minBetOnTable,List<Card>?cards,Player player)
@@ -20,18 +20,10 @@ public abstract class Bot : Player
         if(amountBet>=minBetOnTable)
         {
             if(amountBet>=this.Coin)
-            {
-                _gameDisplay.PlayerAllInConsole(player);
                 this.PlayerAllIn();
-            }
             else
-            {
-                _gameDisplay.PlayerBet(player,amountBet);
                 Bet(amountBet);
-            }
         }
-        else
-            _gameDisplay.PlayerSleepConsole(player);
     }
     public (int,int) EvaluateDeck(Card[] cardsOfBot,List<Card>?cardsOnTable)
     {

@@ -53,7 +53,7 @@ public class ConsoleDisplay : IGameDisplay
     }
     public void PlayerBet(Player player,int amountBet)
     {
-        Console.WriteLine($"\t\t\t\tLe joueur {player.Name} a misé {amountBet}");
+        Console.WriteLine($"\t\t\t\tLe joueur {player.Name} a misé {amountBet} de plus");
     }
     public void PlayerFollowBet(Player player)
     {
@@ -211,7 +211,7 @@ public class ConsoleDisplay : IGameDisplay
         foreach(Player player in allPlayersInGame)
         {
             if(player.BetOfTheRound>0)
-                Console.WriteLine($"\n joueur {player.Name} a misé {player.BetOfTheRound}.");
+                PlayerShowBetOfTheRound(player);
             else
                 Console.WriteLine($"\n joueur {player.Name} est couché.");
         }
@@ -253,5 +253,17 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine("\nErreur de montant vous ne pouvez pas mettre plus que votre pot\nVoulez-vous all-in?");
         Console.WriteLine("\n1.OUI\n2.NON");
+    }
+    public void PlayerShowBetOfTheRound(Player player)
+    {
+        Console.WriteLine($"\n joueur {player.Name} a misé {player.BetOfTheRound}.");
+    }
+    public void AskPlayerWhatDoesHeWantToDo()
+    {
+        Console.Write("\n Que voulez-vous faire?");
+    }
+    public void ShowFirstMinBet()
+    {
+        Console.WriteLine("\n\t\t\t\t|||Mise de base|||");
     }
 }
