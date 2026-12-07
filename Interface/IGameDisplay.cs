@@ -51,4 +51,5 @@ public interface IGameDisplay
     void PlayerShowBetOfTheRound(Player player);
     void AskPlayerWhatDoesHeWantToDo();
     void ShowFirstMinBet();
+    void PlayerCheck(Player player);
 }

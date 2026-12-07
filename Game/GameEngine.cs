@@ -60,7 +60,7 @@ public class GameEngine
         string? combination;
         (var winner,var otherWinners,combination)=_handEvaluator.WhoWin(allPlayers,mainCards);
         _display.Winner(winner,combination);
-        if(!otherWinners.Any())
+        if(otherWinners.Any())
         {
             _display.OtherWinners(otherWinners);
             MultiplePLayersWin(otherWinners,winner,combination,mainCards);
@@ -165,6 +165,7 @@ public class GameEngine
                          _display.PlayerBet(allPlayers[indexBigBindPlayer-1],minBet/2);
                     }
                 }
+
                 listTurnPlayer=MakePlayerQueue(handTour,indexBigBindPlayer,allPlayers);
                 while(allPlayers.Count(p => !p.HasFolded) > 1&&listTurnPlayer.Count>0)
                 {
@@ -172,7 +173,8 @@ public class GameEngine
                     //sécurité
                     if(player.AllIn||player.HasFolded)
                         continue;// On passe directement au joueur suivant
-                    _display.ShowMinBet(minBet);
+                    else
+                        _display.ShowMinBet(minBet);
                     if(player is Bot bot)
                     {
                         bot.BotAction(minBet,listCardsOnTable,player);
@@ -197,14 +199,7 @@ public class GameEngine
             _display.ShowMainPot(MainPot);
         }
         var finalActivePlayers = allPlayers.Where(p => !p.HasFolded).ToList();//répétition
-        if(finalActivePlayers.Count()==1)
-        {
-            var winner= new Player();
-            winner=finalActivePlayers.First();
-            // WhoWinGame(MainPot,null,listCardsOnTable);
-        }
-        else
-            WhoWinGame(finalActivePlayers,listCardsOnTable);
+        WhoWinGame(finalActivePlayers,listCardsOnTable);
         MainPot=0;
     }
     public int ValidationBetForBotAndPlayerOrBetMore(Player player,int minBet,Queue<Player>listPlayersPlaying,List<Player>allPlayers)
@@ -218,14 +213,21 @@ public class GameEngine
         {
             minBet=player.BetOfTheRound;
             _display.PlayerBet(player,minBet);
-            _display.PlayerShowBetOfTheRound(player);
+            // _display.PlayerShowBetOfTheRound(player);
             ReturnPlayerIntoQueueBecauseOfRaiseBet(listPlayersPlaying,allPlayers,player);
         }
         else if(player.AllIn)
         {
             _display.PlayerAllInConsole(player);
+            // _display.PlayerShowBetOfTheRound(player);
+        }
+        else if(player.BetOfTheRound==minBet)
+        {
+            _display.PlayerFollowBet(player);
             _display.PlayerShowBetOfTheRound(player);
         }
+        else
+            _display.PlayerCheck(player);
             
         return minBet;
     }
@@ -257,9 +259,9 @@ public class GameEngine
         {
             //c'est celui qui fait la petite mise qui doit commencer
             if(indexBigBindPlayer==0)
-                listTurnPlayer=new Queue<Player>(allPlayers.Skip(allPlayers.Count()-1).Concat(allPlayers.Take(allPlayers.Count()-1)).Where(p=>p!=playerBigRise));
+                listTurnPlayer=new Queue<Player>(allPlayers.Skip(allPlayers.Count()-1).Concat(allPlayers.Take(allPlayers.Count()-1)));
             else
-                listTurnPlayer=new Queue<Player>(allPlayers.Skip(indexBigBindPlayer-1).Concat(allPlayers.Take(indexBigBindPlayer-1)).Where(p=>p!=playerBigRise));
+                listTurnPlayer=new Queue<Player>(allPlayers.Skip(indexBigBindPlayer-1).Concat(allPlayers.Take(indexBigBindPlayer-1)));
         }
         return listTurnPlayer;
     }

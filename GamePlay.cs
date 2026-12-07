@@ -142,8 +142,8 @@ public class GamePlay : IActionUser
             switch(choice)
             {
                 case 1:UserBet(minBet,humanPlayer,ref playerHasBetOrFinish);break;
-                case 2:humanPlayer.FollowBet(minBet);playerHasBetOrFinish = true;_display.PlayerFollowBet(humanPlayer);break;
-                case 3:playerHasBetOrFinish = true;humanPlayer.PlayerSleep();_display.PlayerSleepConsole(humanPlayer);break;
+                case 2:humanPlayer.FollowBet(minBet);playerHasBetOrFinish = true;break;
+                case 3:playerHasBetOrFinish = true;humanPlayer.PlayerSleep();break;
                 case 4:_display.PlayerCheckCard(humanPlayer);_display.PlayerCheckBet(humanPlayer);break;
                 case 5:_display.AllPlayerInformations(allPlayersInGame,minBet);break;
             }

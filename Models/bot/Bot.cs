@@ -22,7 +22,7 @@ public abstract class Bot : Player
             if(amountBet>=this.Coin)
                 this.PlayerAllIn();
             else
-                Bet(amountBet);
+                this.Bet(amountBet);
         }
     }
     public (int,int) EvaluateDeck(Card[] cardsOfBot,List<Card>?cardsOnTable)

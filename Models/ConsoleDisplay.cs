@@ -53,7 +53,7 @@ public class ConsoleDisplay : IGameDisplay
     }
     public void PlayerBet(Player player,int amountBet)
     {
-        Console.WriteLine($"\t\t\t\tLe joueur {player.Name} a misé {amountBet} de plus");
+        Console.WriteLine($"\t\t\t\tLe joueur {player.Name} a misé {amountBet} ");
     }
     public void PlayerFollowBet(Player player)
     {
@@ -265,5 +265,9 @@ public class ConsoleDisplay : IGameDisplay
     public void ShowFirstMinBet()
     {
         Console.WriteLine("\n\t\t\t\t|||Mise de base|||");
+    }
+    public void PlayerCheck(Player player)
+    {
+        Console.Write($"\nLe joueur {player.Name} check");
     }
 }

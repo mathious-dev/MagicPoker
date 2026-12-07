@@ -48,16 +48,19 @@ public class Player
     *méthode si le joueur suit*
     *On prend en compte le fait qu'il faut soustraire ce qu'il doit miser sinon il va miser en trop*
     */
-    public int FollowBet(int minBet)
+    public void FollowBet(int minBet)
     {
-        int amountToCall=minBet-this.BetOfTheRound;
-        if(amountToCall>=this.Coin)
-            this.PlayerAllIn();
+        if(this.BetOfTheRound==minBet)
+            return;
         else
         {
-            Bet(amountToCall);
+            int amountToCall=minBet-this.BetOfTheRound;
+            if(amountToCall>=this.Coin)
+                this.PlayerAllIn();
+            else
+                Bet(amountToCall);
         }
-        return amountToCall;
+        
     }
     /*
     *Si le joueur décide de suivre en n'augmentant pas la mise*
