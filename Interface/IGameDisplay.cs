@@ -54,4 +54,5 @@ public interface IGameDisplay
     void AskPlayerWhatDoesHeWantToDo();
     void ShowFirstMinBet();
     void PlayerCheck(Player player);
+    void FirstWinner(Player winner,int lastCoins);
 }

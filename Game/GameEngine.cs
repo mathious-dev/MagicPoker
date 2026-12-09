@@ -39,7 +39,7 @@ public class GameEngine
         if(lastCoins>0)
         {
             winner.Coin+=lastCoins;
-            Console.WriteLine($"\n le gagnant principal {winner} reçoit les jetons restants qui sont de {lastCoins} jetons");
+            _display.FirstWinner(winner,lastCoins);
         }
     }
     public List<Player> RemoveLoserPlayer(List<Player> players)
@@ -54,7 +54,6 @@ public class GameEngine
         }
         return newListPlayer;
     }
-    //Ajouter méthode pour donner les jetons
     public void WhoWinGame(List<Player> allPlayers,List<Card> mainCards)
     {
         string? combination;

@@ -97,6 +97,10 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine($"\nLe gagnant est {winner.Name} avec la combinaison {combination}");
     }
+    public void FirstWinner(Player winner,int lastCoins)
+    {
+        Console.WriteLine($"\n Le gagnant principal {winner.Name} reçoit les jetons restants qui sont de {lastCoins} jetons");
+    }
     public void OtherWinners(List<Player> othersWinners)
     {
         Console.WriteLine("\nLes gagnants sont ");
