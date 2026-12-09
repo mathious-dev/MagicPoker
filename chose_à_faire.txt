@@ -2,4 +2,6 @@
 //le joueur qui fait la grosse mise premier tour peut rejouer
 //pas de versement au joueur gagnant si tous les autres se couchent
 //trop de messages qui sont presque les mêmes pour l'humain qui gagne et mise plus
-Ajouter le check pour tous les joueurs (bot et humain)
+//Ajouter le check pour tous les joueurs (bot et humain)
+Ajout de l'affichage de all in pour les bots,
+précisez correctement les montants misés car on peut confondre

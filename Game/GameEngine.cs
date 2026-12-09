@@ -34,8 +34,8 @@ public class GameEngine
         foreach(Player player in allWinners)
         {
             player.AddCoins(amount);
-            _display.MultiplePLayersWinConsole(countPlayer);
         }
+        _display.MultiplePLayersWinConsole(countPlayer);
         if(lastCoins>0)
         {
             winner.Coin+=lastCoins;
@@ -153,16 +153,16 @@ public class GameEngine
                     if(indexBigBindPlayer==0)
                     {
                         allPlayers.First().Bet(minBet);
-                        _display.PlayerBet(allPlayers.First(),minBet);
+                        _display.PlayerFirstBet(allPlayers.First(),minBet);
                         allPlayers.Last().Bet(minBet/2);
-                        _display.PlayerBet(allPlayers.Last(),minBet/2);
+                        _display.PlayerFirstBet(allPlayers.Last(),minBet/2);
                     }
                     else
                     {
                         allPlayers[indexBigBindPlayer].Bet(minBet);
-                        _display.PlayerBet(allPlayers[indexBigBindPlayer],minBet);
+                        _display.PlayerFirstBet(allPlayers[indexBigBindPlayer],minBet);
                         allPlayers[indexBigBindPlayer-1].Bet(minBet/2);
-                         _display.PlayerBet(allPlayers[indexBigBindPlayer-1],minBet/2);
+                         _display.PlayerFirstBet(allPlayers[indexBigBindPlayer-1],minBet/2);
                     }
                 }
 
@@ -208,18 +208,17 @@ public class GameEngine
         {
             player.PlayerSleep(); 
             _display.PlayerSleepConsole(player);
-        }    
+        }
         else if(player.BetOfTheRound>minBet)
         {
+            if(player.AllIn)
+               _display.PlayerAllInConsole(player); 
+            int previousMinbet=minBet;
+            int addedToBet=player.BetOfTheRound-previousMinbet;
             minBet=player.BetOfTheRound;
-            _display.PlayerBet(player,minBet);
-            // _display.PlayerShowBetOfTheRound(player);
+            _display.PlayerBet(player,addedToBet);
+            _display.PlayerWatchBet(player);
             ReturnPlayerIntoQueueBecauseOfRaiseBet(listPlayersPlaying,allPlayers,player);
-        }
-        else if(player.AllIn)
-        {
-            _display.PlayerAllInConsole(player);
-            // _display.PlayerShowBetOfTheRound(player);
         }
         else if(player.BetOfTheRound==minBet)
         {
@@ -230,9 +229,7 @@ public class GameEngine
                 _display.PlayerFollowBet(player);
                 _display.PlayerShowBetOfTheRound(player); 
             }
-            
         }
-            
         return minBet;
     }
     public void ReturnPlayerIntoQueueBecauseOfRaiseBet(Queue<Player>listPlayersPlaying,List<Player>allPlayers,Player playerRaising)
@@ -258,7 +255,7 @@ public class GameEngine
         if(handTour==1)
 
             //c'est celui après la grosse mise qui doit commencer
-            listTurnPlayer=new Queue<Player>(allPlayers.Skip(indexBigBindPlayer+1).Concat(allPlayers.Take(indexBigBindPlayer+1)).Where(p=>p!=playerBigRise));
+            listTurnPlayer=new Queue<Player>(allPlayers.Skip(indexBigBindPlayer+1).Concat(allPlayers.Take(indexBigBindPlayer+1)));
         else
         {
             //c'est celui qui fait la petite mise qui doit commencer

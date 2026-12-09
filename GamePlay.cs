@@ -152,7 +152,7 @@ public class GamePlay : IActionUser
                 playerHasBetOrFinish = true;
                 break;
                 case 3:playerHasBetOrFinish = true;break;
-                case 4:_display.PlayerCheckCard(humanPlayer);_display.PlayerWatchBet(humanPlayer);break;
+                case 4:_display.PlayerCheckCard(humanPlayer);_display.HumanPlayerWatchBet(humanPlayer);_display.PlayerCheckCoins(humanPlayer);break;
                 case 5:_display.AllPlayerInformations(allPlayersInGame,minBet);break;
             }
         }
@@ -161,7 +161,7 @@ public class GamePlay : IActionUser
     {
         bool finish=false;
         int amountBet=0;
-        _display.PlayerWatchBet(humanPlayer);
+        _display.HumanPlayerWatchBet(humanPlayer);
         while(!finish)
         {
             int stop=0;
@@ -177,7 +177,7 @@ public class GamePlay : IActionUser
                     {
                         humanPlayer.PlayerAllIn();
                         hasBetOrFinish=true;
-                        _display.PlayerWatchBet(humanPlayer);
+                        _display.HumanPlayerWatchBet(humanPlayer);
                         finish=true;
                     }
                         
@@ -220,7 +220,11 @@ public class GamePlay : IActionUser
                 {
                     SecondAllInChoice=_input.IntEnter();
                     if(SecondAllInChoice==1)
+                    {
                         humanPlayer.PlayerAllIn();
+                        hasBetOrFinish=true;
+                        finish = true;
+                    }
                     else if(SecondAllInChoice==2)
                         _display.RevokeMessage();
                     else
@@ -232,7 +236,7 @@ public class GamePlay : IActionUser
                 humanPlayer.Bet(amountBet);
                 hasBetOrFinish=true;
                 _display.PlayerCheckCoins(humanPlayer);
-                _display.PlayerWatchBet(humanPlayer);
+                _display.HumanPlayerWatchBet(humanPlayer);
                 finish=true;
             }
         }

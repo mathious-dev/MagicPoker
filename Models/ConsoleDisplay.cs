@@ -39,9 +39,13 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine($"\nLe joueur {player.Name} s'est couché");
     }
+    public  void HumanPlayerWatchBet(Player player)
+    {
+        Console.WriteLine($"\t\t\t\tVotre mise totale: {player.BetOfTheRound}");
+    }
     public  void PlayerWatchBet(Player player)
     {
-        Console.WriteLine($"\nVotre mise : {player.BetOfTheRound}");
+        Console.WriteLine($"\t\t\t\tLa mise totale de {player.Name} : {player.BetOfTheRound}");
     }
     public void HumanPlayerAllInConsole()
     {
@@ -51,9 +55,13 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine($"\nLe joueur {player.Name} a tout miser !" );
     }
-    public void PlayerBet(Player player,int amountBet)
+    public void PlayerBet(Player player,int amountBetAdded)
     {
-        Console.WriteLine($"\t\t\t\tLe joueur {player.Name} a misé {amountBet} ");
+        Console.WriteLine($"\t\t\t\tLe joueur {player.Name} mise {amountBetAdded} de plus, donc {player.BetOfTheTour} pour le tour.");
+    }
+    public void PlayerFirstBet(Player player,int amountBet)
+    {
+        Console.WriteLine($"\t\t\t\tLe joueur {player.Name} a misé {amountBet}");
     }
     public void PlayerFollowBet(Player player)
     {

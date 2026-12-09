@@ -35,7 +35,7 @@ public class Player
         this.AllIn=false;
         this.HasFolded=false;
     }
-    public virtual void PlayerAllIn()
+    public void PlayerAllIn()
     {
         Bet(this.Coin);
         this.AllIn=true;
