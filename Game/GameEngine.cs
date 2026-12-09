@@ -223,11 +223,15 @@ public class GameEngine
         }
         else if(player.BetOfTheRound==minBet)
         {
-            _display.PlayerFollowBet(player);
-            _display.PlayerShowBetOfTheRound(player);
+            if(player.BetOfTheTour==0)
+                _display.PlayerCheck(player);
+            else
+            {
+                _display.PlayerFollowBet(player);
+                _display.PlayerShowBetOfTheRound(player); 
+            }
+            
         }
-        else
-            _display.PlayerCheck(player);
             
         return minBet;
     }

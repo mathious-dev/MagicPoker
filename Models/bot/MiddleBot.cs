@@ -5,33 +5,65 @@ namespace MagicPoker.Models.bot;
 public class MiddleBot : Bot
 {
     // public MiddleBot(IGameDisplay gameDisplay) : base(gameDisplay){}
-    public override void ProbabilityBet(int highestValue,int combinationInt,int maxCoin,ref int betMin,ref int betMax,int minBetOnTable)
+    public override void ProbabilityBet(int highestValue, int combinationInt, int maxCoin, ref int betMin, ref int betMax, int minBetOnTable)
     {
         switch (combinationInt)
         {
             case 1: // Carte Haute
-                if (highestValue >= 13) // Roi ou As (Peut valoir le coup de voir le flop)
+                if (highestValue >= 13) // Roi ou As
                 {
-                    if (minBetOnTable > maxCoin * 0.10) { betMin = 0; betMax = 0; } // Mais pas trop cher
-                    else { betMin = minBetOnTable; betMax = Math.Max(minBetOnTable, (int)(maxCoin * 0.05)); }
+                    if (minBetOnTable > maxCoin * 0.10)
+                    {
+                        betMin = 0; betMax = 0;
+                    }
+                    else if (minBetOnTable == 0)
+                    {
+                        betMin = 0;
+                        betMax = (int)(maxCoin * 0.10);
+                    }
+                    else
+                    {
+                        betMin = minBetOnTable;
+                        betMax = Math.Max(minBetOnTable, (int)(maxCoin * 0.08));
+                    }
                 }
-                else // Moins qu'un Roi sans combinaison -> Poubelle face à une mise
+                else
                 {
-                    if (minBetOnTable > 0) { betMin = 0; betMax = 0; }
-                    else { betMin = 0; betMax = 0; } 
+                    // Moins qu'un Roi sans combinaison : 0 -> check si minBetOnTable == 0, sinon fold
+                    betMin = 0;
+                    betMax = 0;
                 }
                 break;
 
             case 2: // Paire
-                if (highestValue >= 11) // Top Paire (Valet, Dame, Roi, As)
+                if (highestValue >= 11) // Top Paire (Valet à As)
                 {
-                    if (minBetOnTable > maxCoin * 0.30) { betMin = 0; betMax = 0; } // Lâche si on lui demande plus de 30%
-                    else { betMin = minBetOnTable; betMax = Math.Max(minBetOnTable, (int)(maxCoin * 0.25)); }
+                    if (minBetOnTable > maxCoin * 0.30)
+                    {
+                        betMin = 0; betMax = 0;
+                    }
+                    else
+                    {
+                        betMin = minBetOnTable == 0 ? 0 : minBetOnTable;
+                        betMax = Math.Max(minBetOnTable, (int)(maxCoin * 0.25));
+                    }
                 }
                 else // Petite Paire (2 à 10)
                 {
-                    if (minBetOnTable > maxCoin * 0.15) { betMin = 0; betMax = 0; } // Lâche plus vite
-                    else { betMin = minBetOnTable; betMax = Math.Max(minBetOnTable, (int)(maxCoin * 0.15)); }
+                    if (minBetOnTable > maxCoin * 0.15)
+                    {
+                        betMin = 0; betMax = 0;
+                    }
+                    else if (minBetOnTable == 0)
+                    {
+                        betMin = 0;
+                        betMax = (int)(maxCoin * 0.12);
+                    }
+                    else
+                    {
+                        betMin = minBetOnTable;
+                        betMax = Math.Max(minBetOnTable, (int)(maxCoin * 0.15));
+                    }
                 }
                 break;
 
@@ -39,25 +71,25 @@ public class MiddleBot : Bot
                 if (highestValue >= 11) // Grosse double paire
                 {
                     betMin = Math.Max(minBetOnTable, (int)(maxCoin * 0.15));
-                    betMax = Math.Max(minBetOnTable, (int)(maxCoin * 0.40));
+                    betMax = Math.Max(betMin, (int)(maxCoin * 0.45));
                 }
                 else // Petite double paire
                 {
-                    betMin = minBetOnTable;
+                    betMin = minBetOnTable == 0 ? 0 : minBetOnTable;
                     betMax = Math.Max(minBetOnTable, (int)(maxCoin * 0.25));
                 }
                 break;
 
             default: // Brelan, Suite, Couleur... (>= 4)
-                if (highestValue >= 10) // Brelan de 10+ ou grosse suite
+                if (highestValue >= 10) // Gros jeu (>= 10)
                 {
                     betMin = Math.Max(minBetOnTable, (int)(maxCoin * 0.40));
-                    betMax = maxCoin; 
+                    betMax = maxCoin;
                 }
-                else // Petit brelan
+                else // Plus petit jeu fort (< 10)
                 {
                     betMin = Math.Max(minBetOnTable, (int)(maxCoin * 0.20));
-                    betMax = Math.Max(minBetOnTable, (int)(maxCoin * 0.60));
+                    betMax = Math.Max(betMin, (int)(maxCoin * 0.60));
                 }
                 break;
         }

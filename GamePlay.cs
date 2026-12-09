@@ -134,7 +134,11 @@ public class GamePlay : IActionUser
     {
         bool playerHasBetOrFinish=false;
         int choice=0;
-        string[] tab={"Miser","Suivre","Se coucher","Consulter vos informations","Voir les informations principales"};
+        string[] tab;
+        if(minBet>humanPlayer.BetOfTheRound)
+            tab=["Miser","Suivre","Se coucher","Consulter vos informations","Voir les informations principales"];
+        else
+            tab=["Miser","Checker","Se coucher","Consulter vos informations","Voir les informations principales"];      
         while(!playerHasBetOrFinish)
         {
             _display.ShowMenuOption(tab);
@@ -142,9 +146,13 @@ public class GamePlay : IActionUser
             switch(choice)
             {
                 case 1:UserBet(minBet,humanPlayer,ref playerHasBetOrFinish);break;
-                case 2:humanPlayer.FollowBet(minBet);playerHasBetOrFinish = true;break;
-                case 3:playerHasBetOrFinish = true;humanPlayer.PlayerSleep();break;
-                case 4:_display.PlayerCheckCard(humanPlayer);_display.PlayerCheckBet(humanPlayer);break;
+                case 2:
+                if(minBet>humanPlayer.BetOfTheRound)
+                    humanPlayer.FollowBet(minBet);
+                playerHasBetOrFinish = true;
+                break;
+                case 3:playerHasBetOrFinish = true;break;
+                case 4:_display.PlayerCheckCard(humanPlayer);_display.PlayerWatchBet(humanPlayer);break;
                 case 5:_display.AllPlayerInformations(allPlayersInGame,minBet);break;
             }
         }
@@ -153,7 +161,7 @@ public class GamePlay : IActionUser
     {
         bool finish=false;
         int amountBet=0;
-        _display.PlayerCheckBet(humanPlayer);
+        _display.PlayerWatchBet(humanPlayer);
         while(!finish)
         {
             int stop=0;
@@ -169,7 +177,7 @@ public class GamePlay : IActionUser
                     {
                         humanPlayer.PlayerAllIn();
                         hasBetOrFinish=true;
-                        _display.PlayerCheckBet(humanPlayer);
+                        _display.PlayerWatchBet(humanPlayer);
                         finish=true;
                     }
                         
@@ -224,7 +232,7 @@ public class GamePlay : IActionUser
                 humanPlayer.Bet(amountBet);
                 hasBetOrFinish=true;
                 _display.PlayerCheckCoins(humanPlayer);
-                _display.PlayerCheckBet(humanPlayer);
+                _display.PlayerWatchBet(humanPlayer);
                 finish=true;
             }
         }

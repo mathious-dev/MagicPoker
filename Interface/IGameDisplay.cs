@@ -28,7 +28,7 @@ public interface IGameDisplay
     void ShowPlayerCard(Player player);
     void NumberTour(int handTour);
     void PlayerCheckCard(Player player);
-    void PlayerCheckBet(Player player);
+    void PlayerWatchBet(Player player);
     void AllPlayerInformations(List<Player>allPlayersInGame,int minBet);
     void MessageIfMinBetIsHigherThanCoinOfPlayer(int minBet,Player player);
     void ErrorMessageFromOption();

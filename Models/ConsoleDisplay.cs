@@ -39,7 +39,7 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine($"\nLe joueur {player.Name} s'est couché");
     }
-    public  void PlayerCheckBet(Player player)
+    public  void PlayerWatchBet(Player player)
     {
         Console.WriteLine($"\nVotre mise : {player.BetOfTheRound}");
     }
@@ -210,7 +210,7 @@ public class ConsoleDisplay : IGameDisplay
     {
         foreach(Player player in allPlayersInGame)
         {
-            if(player.BetOfTheRound>0)
+            if(!player.HasFolded)
                 PlayerShowBetOfTheRound(player);
             else
                 Console.WriteLine($"\n joueur {player.Name} est couché.");

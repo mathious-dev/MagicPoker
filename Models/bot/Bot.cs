@@ -16,7 +16,7 @@ public abstract class Bot : Player
     public void BotAction(int minBetOnTable,List<Card>?cards,Player player)
     {
         var (combinationStart,highestValue)=EvaluateDeck(this.Deck,cards);
-        int amountBet=DeclarationOfAction( highestValue, combinationStart, this.Coin,minBetOnTable);
+        int amountBet=DeclarationOfAction( highestValue, combinationStart, this.Coin,minBetOnTable); 
         if(amountBet>=minBetOnTable)
         {
             if(amountBet>=this.Coin)
@@ -87,7 +87,7 @@ public abstract class Bot : Player
     }
     public  int DeclarationOfAction(int highestValue,int combinationStart,int maxCoin,int minBetOnTable)
     {
-        int amountBet;
+        int amountBet=0;
         int betMin=0;
         int betMax=0;
         bool bluffOrNot=false;
