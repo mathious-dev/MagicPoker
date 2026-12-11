@@ -57,15 +57,34 @@ public class GameEngine
     public void WhoWinGame(List<Player> allPlayers,List<Card> mainCards)
     {
         string? combination;
+        int amountCoinsWin=0;
         (var winner,var otherWinners,combination)=_handEvaluator.WhoWin(allPlayers,mainCards);
         _display.Winner(winner,combination);
+        if(allPlayers.Count(p=>p.AllIn)>1)
+            amountCoinsWin=CalculateCoinsWin(winner,allPlayers);
         if(otherWinners.Any())
         {
             _display.OtherWinners(otherWinners);
             MultiplePLayersWin(otherWinners,winner,combination,mainCards);
         }
         else
-            winner.AddCoins(MainPot);   
+            winner.AddCoins(amountCoinsWin);   
+    }
+    //méthode pour savoir combien le gagnant peut obtenir en jetons si jamais plusieurs joueurs all-in
+    public int CalculateCoinsWin(Player winner,List<Player> allPlayers)
+    {
+        int betOfWinner=winner.BetOfTheRound;
+        int countPlayerWithBiggerBetOrEqualBet=1;
+        int amountCoinsWinWithSmallerAllIn=0;
+        var listPlayers=allPlayers.Where(p=>p!=winner).ToList();
+        foreach(Player player in listPlayers)
+        {
+            if(player.BetOfTheRound>=winner.BetOfTheRound)
+                countPlayerWithBiggerBetOrEqualBet++;
+            else
+                amountCoinsWinWithSmallerAllIn+=player.BetOfTheRound;
+        }
+        return amountCoinsWinWithSmallerAllIn+(winner.BetOfTheRound*countPlayerWithBiggerBetOrEqualBet);
     }
     public void Init(List<Bot>bots)
     {
