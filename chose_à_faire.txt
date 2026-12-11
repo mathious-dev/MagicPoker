@@ -5,4 +5,4 @@
 //Ajouter le check pour tous les joueurs (bot et humain)
 //Ajout de l'affichage de all in pour les bots
 //précisez correctement les montants misés car on peut confondre
-ajouter système de split pot quand un joueur all in bien plus qu'un autre
+/ajouter système de split pot quand un joueur all in bien plus qu'un autre
