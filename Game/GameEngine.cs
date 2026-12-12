@@ -23,24 +23,35 @@ public class GameEngine
         _handEvaluator = newEvaluator;
     }
     //peut être faire un système de caisse spécial avec les jetons restants
-    public void MultiplePLayersWin(List<Player>otherWinners,Player winner,string? combination,List<Card>mainCards,List<Player> allPlayers)
+    public void MultiplePLayersWin(List<Player>otherWinners,Player winner,List<Card>mainCards,List<Player> allPlayers)
     {
         var allWinners=new List<Player>();
         allWinners.AddRange(otherWinners);
         allWinners.Add(winner);
+        var allWinnersOrderByAscendingBet=allWinners.OrderBy(p=>p.BetOfTheRound).ToList();
         int amountCoinsWin=0;
         int lastCoins=0;
-        foreach(Player player in allWinners)
+        int amountSplitBetBySmallerBet=0;
+        foreach(Player otherWinner in allWinnersOrderByAscendingBet)
         {
-            if(allPlayers.Count(p=>p.AllIn)>1)
+            int countPlayerWithBiggerBetOrEqualBet=1;
+            int amountCoinsWinWithSmallerAllIn=0;
+            foreach(Player player in allPlayers)
             {
-                amountCoinsWin=CalculateCoinsWin(player,allPlayers);
-                (amountCoinsWin,lastCoins)=CalculateCoinsPartForMultipleWinner(allWinners.Count(),amountCoinsWin);
-            } 
-            else
-                (amountCoinsWin,lastCoins)=CalculateCoinsPartForMultipleWinner(allWinners.Count(),null);
-            
-            player.AddCoins(amountCoinsWin);
+                if(player!=otherWinner)
+                {
+                    if(player.BetOfTheRound>=otherWinner.BetOfTheRound)
+                    {
+                        countPlayerWithBiggerBetOrEqualBet++;
+                    }
+                    else
+                        amountCoinsWinWithSmallerAllIn+=player.BetOfTheRound;    
+                }
+            }
+            otherWinner.AddCoins(amountCoinsWinWithSmallerAllIn+
+            (otherWinner.BetOfTheRound*countPlayerWithBiggerBetOrEqualBet)/
+            allWinners.Count()+
+            amountSplitBetBySmallerBet);
         }
         _display.MultiplePLayersWinConsole(allWinners.Count());
         if(lastCoins>0)
@@ -49,12 +60,12 @@ public class GameEngine
             _display.FirstWinner(winner,lastCoins);
         }
     }
-    public (int,int) CalculateCoinsPartForMultipleWinner(int countPlayer,int? amountCoins)
-    {
-        int amount=MainPot/countPlayer;
-        int lastCoins=MainPot % countPlayer;
-        return (amount,lastCoins);
-    }
+    // public (int,int) CalculateCoinsPartForMultipleWinner(int countPlayer,int amountCoins)
+    // {
+    //     int amount=amountCoins/countPlayer;
+    //     int lastCoins=amountCoins % countPlayer;
+    //     return (amount,lastCoins);
+    // }
     public List<Player> RemoveLoserPlayer(List<Player> players)
     {
         var newListPlayer=new List<Player>();
@@ -75,7 +86,7 @@ public class GameEngine
         if(otherWinners.Any())
         {
             _display.OtherWinners(otherWinners);
-            MultiplePLayersWin(otherWinners,winner,combination,mainCards,allPlayers);
+            MultiplePLayersWin(otherWinners,winner,mainCards,allPlayers);
         }
         else
         {
