@@ -29,29 +29,31 @@ public class GameEngine
         allWinners.AddRange(otherWinners);
         allWinners.Add(winner);
         var allWinnersOrderByAscendingBet=allWinners.OrderBy(p=>p.BetOfTheRound).ToList();
-        int amountCoinsWin=0;
+        var QueueAllWinnersRemainingToPay=new Queue<Player>(allWinners.OrderBy(p=>p.BetOfTheRound).ToList());
+        int previousBet=0;
         int lastCoins=0;
-        int amountSplitBetBySmallerBet=0;
-        foreach(Player otherWinner in allWinnersOrderByAscendingBet)
+        while(QueueAllWinnersRemainingToPay.Count>0)
         {
+            int countPlayer=QueueAllWinnersRemainingToPay.Count;
+            Player currentWinner=QueueAllWinnersRemainingToPay.Dequeue();
             int countPlayerWithBiggerBetOrEqualBet=1;
             int amountCoinsWinWithSmallerAllIn=0;
             foreach(Player player in allPlayers)
             {
-                if(player!=otherWinner)
+                if(player!=currentWinner)
                 {
-                    if(player.BetOfTheRound>=otherWinner.BetOfTheRound)
-                    {
+                    if(player.BetOfTheRound>=currentWinner.BetOfTheRound)
                         countPlayerWithBiggerBetOrEqualBet++;
-                    }
                     else
                         amountCoinsWinWithSmallerAllIn+=player.BetOfTheRound;    
                 }
             }
-            otherWinner.AddCoins(amountCoinsWinWithSmallerAllIn+
-            (otherWinner.BetOfTheRound*countPlayerWithBiggerBetOrEqualBet)/
-            allWinners.Count()+
-            amountSplitBetBySmallerBet);
+            int amountCoinsWin=amountCoinsWinWithSmallerAllIn+(currentWinner.BetOfTheRound*countPlayerWithBiggerBetOrEqualBet)-previousBet/countPlayer;
+            foreach(Player winnerAddCoins in QueueAllWinnersRemainingToPay)
+            {
+                winnerAddCoins.AddCoins(amountCoinsWin);
+            }
+            previousBet=currentWinner.BetOfTheRound;
         }
         _display.MultiplePLayersWinConsole(allWinners.Count());
         if(lastCoins>0)
