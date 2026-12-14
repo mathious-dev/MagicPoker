@@ -101,13 +101,19 @@ public class ConsoleDisplay : IGameDisplay
     {
         Console.WriteLine($"\n Le gagnant principal {winner.Name} reçoit les jetons restants qui sont de {lastCoins} jetons");
     }
-    public void OtherWinners(List<Player> othersWinners)
+    public void CoinsWonByPlayers(Dictionary<Player,int> CoinsWonByPlayer)
     {
-        Console.WriteLine("\nLes gagnants sont ");
-        foreach(Player winner in othersWinners)
+        foreach(var data in CoinsWonByPlayer)
         {
-            Console.WriteLine($"\n-{winner.Name}");
+            Player player=data.Key;
+            int coinsWin=data.Value;
+            Console.WriteLine($"\nLe gagnant {player.Name} gagne {coinsWin}");
         }
+        
+    }
+    public void CoinsBackToHigherBets(Player loser,int amountBack)
+    {
+        Console.WriteLine($"\nLe perdant {loser.Name} récupère {amountBack}");
     }
     public void InitGameStart(Bot bot)
     {

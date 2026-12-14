@@ -7,7 +7,8 @@ public interface IGameDisplay
 {
     void PlayerEliminate(Player player);
     void Winner(Player winner,string? combination);
-    void OtherWinners(List<Player> othersWinners);
+    void CoinsWonByPlayers(Dictionary<Player,int> CoinsWonByPlayer);
+    void CoinsBackToHigherBets(Player loser,int amountBack);
     void ShowMenuOption(string[]options);
     void ExitGame();
     void InitGameStart(Bot bot);

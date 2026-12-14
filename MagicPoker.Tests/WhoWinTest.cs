@@ -39,7 +39,7 @@ public class WhoWinTest
             new Card(6,TypeCard.Coeur) 
         };
         //Act
-        var handEvaluator= new classicHandEvaluator();
+        var handEvaluator= new ClassicHandEvaluator();
         var (winner,othersWinners,combination)=handEvaluator.WhoWin(listPlayers,listCards);
         //Assert
         Assert.Equal(player1,winner);

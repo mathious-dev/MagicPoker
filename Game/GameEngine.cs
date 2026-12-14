@@ -18,17 +18,22 @@ public class GameEngine
         _handEvaluator=handEvaluator;
         _actionUser=actionUser;
     }
+    public GameEngine(IGameDisplay display)
+    {
+        _display = display;
+    }
     public void SetHandEvaluator(IHandEvaluator newEvaluator)
     {
         _handEvaluator = newEvaluator;
     }
     //peut être faire un système de caisse spécial avec les jetons restants
-    public void MultiplePLayersWin(List<Player>otherWinners,Player winner,List<Card>mainCards,List<Player> allPlayers)
+    public void MultiplePLayersWin(List<Player>otherWinners,Player winner,List<Player> allPlayers)
     {
         var allWinners=new List<Player>();
         allWinners.AddRange(otherWinners);
         allWinners.Add(winner);
-
+        var totalCoinsWonByWinner=new Dictionary<Player,int>();
+        _display.MultiplePLayersWinConsole(allWinners.Count());
         //On trie les joueurs de la plus petite mise à la plus grande
         var allWinnersOrderByAscendingBet=allWinners.OrderBy(p=>p.BetOfTheRound).ToList();
         var QueueAllWinnersRemainingToPay=new Queue<Player>(allWinners.OrderBy(p=>p.BetOfTheRound).ToList());
@@ -41,6 +46,7 @@ public class GameEngine
         //Ainsi il ne pourra pas bénéficier de jetons qu'il n'a pas droit
         while(QueueAllWinnersRemainingToPay.Count>0)
         {
+            //slicePot sera le montant gagné par le joueur
             int slicePot=0;
             
             int countPlayer=QueueAllWinnersRemainingToPay.Count;
@@ -49,30 +55,35 @@ public class GameEngine
             //Exemple si c'est le premier avec 100 le calcul sera 100-0
             //slice représente le palier
             int slice = currentWinner.BetOfTheRound - previousBet; 
-            foreach(Player player in allPlayers)
+            if(slice>0)
             {
-                //On regarde combien il reste au joueur en mise en soustrayant avec la mise du joueur gagnant précédant
-                int remainingBet = Math.Max(0, player.BetOfTheRound - previousBet);
-
-                //Si le joueur a 0 à donner on prendra le 0 pour être sûr de ne pas avoir des faux jetons qui s'ajoutent
-                //Pareil si jamais le gagnant qu'on est en train d'analyser a moins de jetons que le joueur qu'on analyse
-                //Par exemple si slice = 100 et remainingBet = 300, on prend le 100 sinon on aura des faux jetons qui s'ajouteront
-                int contribution = Math.Min(remainingBet, slice);
-                slicePot += contribution;
-                
+                foreach(Player player in allPlayers)
+                { 
+                    //On regarde combien il reste au joueur en mise en soustrayant avec la mise du joueur gagnant précédant
+                    int remainingBet = Math.Max(0, player.BetOfTheRound - previousBet);
+                    //Si le joueur a 0 à donner on prendra le 0 pour être sûr de ne pas avoir des faux jetons qui s'ajoutent
+                    //Pareil si jamais le gagnant qu'on est en train d'analyser a moins de jetons que le joueur qu'on analyse
+                    //Par exemple si slice = 100 et remainingBet = 300, on prend le 100 sinon on aura des faux jetons qui s'ajouteront
+                    int contribution = Math.Min(remainingBet, slice);
+                    slicePot += contribution;
+                    
+                }
+                (slicePot,int lastCoinsToAdd)=CalculateCoinsPartForMultipleWinner(countPlayer,slicePot);
+                lastCoins+=lastCoinsToAdd;
+                totalCoinsWonByWinner[currentWinner]=slicePot;
+                //On va donner à tous les joueurs la part du premier palier et ainsi de suite
+                foreach(Player winnerAddCoins in QueueAllWinnersRemainingToPay)
+                {
+                    winnerAddCoins.AddCoins(slicePot);
+                }
+                previousBet=currentWinner.BetOfTheRound;
             }
-            (slicePot,int lastCoinsToAdd)=CalculateCoinsPartForMultipleWinner(countPlayer,slicePot);
-            lastCoins+=lastCoinsToAdd;
-            foreach(Player winnerAddCoins in QueueAllWinnersRemainingToPay)
-            {
-                winnerAddCoins.AddCoins(slicePot);
-            }
-            previousBet=currentWinner.BetOfTheRound;
             QueueAllWinnersRemainingToPay.Dequeue();
         }
+        _display.CoinsWonByPlayers(totalCoinsWonByWinner);
         var listLosersWithHigherBetThanTheBiggestBetFromWinners=allPlayers.Where(p=>!allWinners.Contains(p)&&p.BetOfTheRound>previousBet).ToList();
         GiveBackBetToTheHigherBet(previousBet,listLosersWithHigherBetThanTheBiggestBetFromWinners);
-        _display.MultiplePLayersWinConsole(allWinners.Count());
+        
         if(lastCoins>0)
         {
             winner.Coin+=lastCoins;
@@ -83,7 +94,9 @@ public class GameEngine
     {
         foreach(Player loser in listLoserPlayers )
         {
-            loser.AddCoins(loser.BetOfTheRound-BiggestBetFromWinners);
+            int amountBack=loser.BetOfTheRound-BiggestBetFromWinners;
+            _display.CoinsBackToHigherBets(loser,amountBack);
+            loser.AddCoins(amountBack);
         }
     }
     public (int,int) CalculateCoinsPartForMultipleWinner(int countPlayer,int amountCoins)
@@ -110,10 +123,7 @@ public class GameEngine
         (var winner,var otherWinners,combination)=_handEvaluator.WhoWin(allPlayers,mainCards);
         _display.Winner(winner,combination);
         if(otherWinners.Any())
-        {
-            _display.OtherWinners(otherWinners);
-            MultiplePLayersWin(otherWinners,winner,mainCards,allPlayers);
-        }
+            MultiplePLayersWin(otherWinners,winner,allPlayers);
         else
         {
             var amountCoinsWin=CalculateCoinsWin(winner,allPlayers);
