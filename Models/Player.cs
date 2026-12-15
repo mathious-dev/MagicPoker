@@ -1,5 +1,6 @@
 ﻿using System;
 using MagicPoker.Game;
+using MagicPoker.Models.spell;
 using MagicPoker.Models.card;
 namespace MagicPoker.Models;
 

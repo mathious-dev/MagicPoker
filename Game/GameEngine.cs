@@ -2,6 +2,7 @@
 using MagicPoker.Models.card;
 using MagicPoker.Models.bot;
 using MagicPoker.Interface;
+using MagicPoker.Models.spell;
 namespace MagicPoker.Game;
 
 public class GameEngine
@@ -126,6 +127,7 @@ public class GameEngine
         var listTurnPlayer=new Queue<Player>();
         listCards=Deck.GeneralDeckCard();
         Deck.GiveCardsStart(allPlayers,listCards);
+
         while(handTour<5 &&allPlayers.Count(p=>!p.HasFolded)>1)
         {
             _display.NumberTour(handTour);
