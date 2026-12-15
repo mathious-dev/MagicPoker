@@ -14,7 +14,8 @@ public class Player
     public Card[]? Deck{get;set;}=new Card[2];
     public bool AllIn{get;set;}=false;
     public bool HasFolded{get;set;}=false;
-
+    public Spell MagicSpells{get;set;}
+    
     public void Bet(int AmountBet)
     {
         BetOfTheTour += AmountBet;  
