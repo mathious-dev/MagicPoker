@@ -4,12 +4,15 @@ using MagicPoker.Models;
 using MagicPoker.Game;
 using MagicPoker.Game.HandEvaluator;
 using MagicPoker.Game.CalculationOfCoins;
+using MagicPoker.Models.spell;
+using System.Security.Cryptography;
 namespace MagicPoker;
 
 public class GamePlay : IActionUser
 {
     Player player=new Player();
     List<Bot> listBots=new List<Bot>();
+    List<Spell> listSpells=new List<Spell>();
     private readonly IGameDisplay _display;
     private readonly IInputPlayer _input;
     public GamePlay(IGameDisplay display,IInputPlayer input)
@@ -47,6 +50,7 @@ public class GamePlay : IActionUser
         int countRound=1;
         var newPlayer=new Player();
         var allPlayers=new List<Player>();
+        var allSpells=new List<Spell>();
         string name="";
         Random randomBigBinder=new Random();
 
@@ -57,11 +61,12 @@ public class GamePlay : IActionUser
         }
         newPlayer.Name=name;
         player=newPlayer;
-        gameEngine.Init(listBots);
+        gameEngine.Init(listBots,listSpells);
         newPlayer.OnMoneyBet+=gameEngine.AddBetOnMainPot;
         allPlayers.AddRange(listBots);
         allPlayers.Add(player);
-        gameEngine.Game(allPlayers,player,minBet,countRound,randomBigBinder,gameEngine);
+        allSpells.AddRange(listSpells);
+        gameEngine.Game(allPlayers,player,minBet,countRound,randomBigBinder,gameEngine,allSpells);
         listBots.Clear();
         countRound=1;
     }

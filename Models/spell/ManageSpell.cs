@@ -9,7 +9,7 @@ public class ManageSpell
             int enoughSpace=Array.FindIndex(player.MagicSpells, spell => spell == null);
             if(enoughSpace>-1)
             {
-                Spell.GiveSpellToPlayers(player,allSpells);
+                Spell.GiveSpellToPlayer(player,allSpells);
             }
             else
                 continue;

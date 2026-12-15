@@ -55,7 +55,7 @@ public class GameEngine
             winner.AddCoins(amountCoinsWin);  
         }
     }
-    public void Init(List<Bot>bots)
+    public void Init(List<Bot>bots,List<Spell>spells)
     {
         Random randomLevel=new Random();
         for(int i=1;i<=GameConfig.NumberBots;i++)
@@ -74,8 +74,10 @@ public class GameEngine
         }
         var listSpells=new List<Spell>
         {
-            new Spell(){Name="Inverter"}
+            new Spell(){Name="Inverter"},
+            new Spell(){Name=""}
         };
+        spells.AddRange(listSpells);
         _display.GameStart();
         foreach(Bot bot in bots)
         {
@@ -83,11 +85,11 @@ public class GameEngine
             bot.OnMoneyBet+=AddBetOnMainPot;
         }
     }
-    public  void AddBetOnMainPot(int amountBet)
+    public void AddBetOnMainPot(int amountBet)
     {
         MainPot+=amountBet;
     }
-    public void Game(List<Player>allPlayers,Player player,int minBet,int countRound,Random randomBigBinder,GameEngine gameEngine)
+    public void Game(List<Player>allPlayers,Player player,int minBet,int countRound,Random randomBigBinder,GameEngine gameEngine,List<Spell>allSpells)
     {
         int indexPlayerBigBind=0;
         while(allPlayers.Count(p=>p.Coin>0)>1&&allPlayers.Contains(player))
@@ -95,7 +97,7 @@ public class GameEngine
             if(countRound==1)
                 indexPlayerBigBind=randomBigBinder.Next(0,allPlayers.Count());  
             _display.ShowNumberRound(countRound);
-            gameEngine.Round(allPlayers,minBet,indexPlayerBigBind,player,gameEngine);//quand tous les tours sont finis
+            gameEngine.Round(allPlayers,minBet,indexPlayerBigBind,player,gameEngine,allSpells);//quand tous les tours sont finis
             allPlayers=gameEngine.RemoveLoserPlayer(allPlayers);
             if(indexPlayerBigBind+1<allPlayers.Count())
                 indexPlayerBigBind++;
@@ -118,7 +120,7 @@ public class GameEngine
         else
             _display.PlayerWinMessage();
     }
-    public void Round(List<Player>allPlayers,int minBet,int indexBigBindPlayer,Player humanPlayer,GameEngine gameEngine)
+    public void Round(List<Player>allPlayers,int minBet,int indexBigBindPlayer,Player humanPlayer,GameEngine gameEngine,List<Spell>allSpells)
     {
         var listCards=new List<Card>();
         var listCardsOnTable=new List<Card>();
@@ -127,7 +129,7 @@ public class GameEngine
         var listTurnPlayer=new Queue<Player>();
         listCards=Deck.GeneralDeckCard();
         Deck.GiveCardsStart(allPlayers,listCards);
-
+        ManageSpell.GiveSpellToPlayers(allPlayers,allSpells);
         while(handTour<5 &&allPlayers.Count(p=>!p.HasFolded)>1)
         {
             _display.NumberTour(handTour);
