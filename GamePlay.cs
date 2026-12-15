@@ -2,6 +2,8 @@
 using MagicPoker.Models.bot;
 using MagicPoker.Models;
 using MagicPoker.Game;
+using MagicPoker.Game.HandEvaluator;
+using MagicPoker.Game.CalculationOfCoins;
 namespace MagicPoker;
 
 public class GamePlay : IActionUser
@@ -40,7 +42,7 @@ public class GamePlay : IActionUser
     }
     public void StartGame()
     {
-        var gameEngine=new GameEngine(_display,new ClassicHandEvaluator(),this);
+        var gameEngine=new GameEngine(_display,new ClassicHandEvaluator(),this,new ClassicCalculationOfCoins(_display));
         int minBet=GameConfig.StartAmountBet;
         int countRound=1;
         var newPlayer=new Player();

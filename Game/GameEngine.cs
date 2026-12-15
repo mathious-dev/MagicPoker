@@ -54,8 +54,6 @@ public class GameEngine
             winner.AddCoins(amountCoinsWin);  
         }
     }
-
-    
     public void Init(List<Bot>bots)
     {
         Random randomLevel=new Random();
@@ -73,7 +71,10 @@ public class GameEngine
             };
             bots.Add(bot);
         }
-
+        var listSpells=new List<Spell>
+        {
+            new Spell(){Name="Inverter"}
+        };
         _display.GameStart();
         foreach(Bot bot in bots)
         {

@@ -7,15 +7,14 @@ public class Player
 {
     public event Action<int> OnMoneyBet;
     public string Name{get;set;}
-    // public int Coin{get;set;}=GameConfig.StartCoins;
     public int Coin{get;set;}=1000;
     public int BetOfTheRound{get;set;}=0;
     public int BetOfTheTour{get;set;}=0;
     public Card[]? Deck{get;set;}=new Card[2];
     public bool AllIn{get;set;}=false;
     public bool HasFolded{get;set;}=false;
-    public Spell MagicSpells{get;set;}
-    
+    public Spell[]? MagicSpells{get;set;}=new Spell[2];
+
     public void Bet(int AmountBet)
     {
         BetOfTheTour += AmountBet;  

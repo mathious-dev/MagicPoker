@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using MagicPoker.Models;
 using MagicPoker.Models.card;
-namespace MagicPoker.Game;
+namespace MagicPoker.Game.HandEvaluator;
 
 public class ClassicHandEvaluator : BasePokerHandEvaluator
 {
     
     public override (Player,List<Player>,string?) WhoWin(List<Player> listPlayers,List<Card> cardPlace)
     {
-        Rule.RuleEnum bestCombination=0;
+        var bestCombination=(Rule.RuleEnum)0;
         var listBestCards=new List<int>();
         var othersWinners=new List<Player>();
         var winner=new Player();

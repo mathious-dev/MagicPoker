@@ -1,4 +1,4 @@
-﻿namespace MagicPoker.Game;
+﻿namespace MagicPoker.Game.CalculationOfCoins;
 using MagicPoker.Interface;
 using MagicPoker.Models;
 public class ClassicCalculationOfCoins : ICalculationOfCoins
