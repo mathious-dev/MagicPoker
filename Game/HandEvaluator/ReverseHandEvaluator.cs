@@ -27,7 +27,7 @@ public class ReverseHandEvaluator : BasePokerHandEvaluator
                 //Zip permet de comparer 2 listes
                 var winnerListCards= result.listCards.Zip(listWorstCards,(a,b)=>a.CompareTo(b))
                                                     .FirstOrDefault(x=>x!=0);
-                if(winnerListCards>0)
+                if(winnerListCards<0)
                 {
                     listWorstCards=result.listCards;
                     winner=player;

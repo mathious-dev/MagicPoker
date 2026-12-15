@@ -1,6 +1,6 @@
 using MagicPoker.Models;
 using MagicPoker.Models.card;
-using MagicPoker.Game;
+using MagicPoker.Game.HandEvaluator;
 namespace MagicPoker.Tests;
 
 public class WhoWinTest

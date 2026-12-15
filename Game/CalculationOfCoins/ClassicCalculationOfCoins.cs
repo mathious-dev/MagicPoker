@@ -8,6 +8,10 @@ public class ClassicCalculationOfCoins : ICalculationOfCoins
     {
         _display=display;
     }
+    public ClassicCalculationOfCoins()
+    {
+        
+    }
     //peut être faire un système de caisse spécial avec les jetons restants
     public void MultiplePLayersWin(List<Player>otherWinners,Player winner,List<Player> allPlayers)
     {

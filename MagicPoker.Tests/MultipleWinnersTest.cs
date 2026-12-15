@@ -1,7 +1,9 @@
 ﻿namespace MagicPoker.Tests;
 
 using MagicPoker.Game;
+using MagicPoker.Game.CalculationOfCoins;
 using MagicPoker.Models;
+using MagicPoker.Game.CalculationOfCoins;
 public class MultipleWinnersTest
 {
     [Fact]
@@ -19,7 +21,8 @@ public class MultipleWinnersTest
         // Act
         var consoleDisplay=new ConsoleDisplay();
         var gameEngine=new GameEngine(consoleDisplay);
-        gameEngine.MultiplePLayersWin(otherWinners,winner,allPlayers);
+        var calculationOfCoins= new ClassicCalculationOfCoins(consoleDisplay);
+        calculationOfCoins.MultiplePLayersWin(otherWinners,winner,allPlayers);
 
         // Assert
         Assert.Equal(134, alice.Coin);
