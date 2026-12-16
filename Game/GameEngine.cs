@@ -3,6 +3,8 @@ using MagicPoker.Models.card;
 using MagicPoker.Models.bot;
 using MagicPoker.Interface;
 using MagicPoker.Models.spell;
+using MagicPoker.Game.HandEvaluator;
+using MagicPoker.Game.CalculationOfCoins;
 namespace MagicPoker.Game;
 
 public class GameEngine
@@ -29,6 +31,10 @@ public class GameEngine
     public void SetHandEvaluator(IHandEvaluator newEvaluator)
     {
         _handEvaluator = newEvaluator;
+    }
+    public void setCalculationOfCoins(ICalculationOfCoins newCalculationOfCoins)
+    {
+        _calculationOfCoins=newCalculationOfCoins;
     }
     public List<Player> RemoveLoserPlayer(List<Player> players)
     {
@@ -194,6 +200,8 @@ public class GameEngine
         var finalActivePlayers = allPlayers.Where(p => !p.HasFolded).ToList();//répétition
         WhoWinGame(finalActivePlayers,listCardsOnTable);
         MainPot=0;
+        SetHandEvaluator(new ClassicHandEvaluator());
+        setCalculationOfCoins(new ClassicCalculationOfCoins(_display));
     }
     public int ValidationBetForBotAndPlayerOrBetMore(Player player,int minBet,Queue<Player>listPlayersPlaying,List<Player>allPlayers)
     {
